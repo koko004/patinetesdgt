@@ -21,6 +21,7 @@ PROPER = {
     "PLATUM": "Platum", "PURE": "PURE ELECTRIC", "RCB": "RCB",
     "SEGWAY": "Segway", "SKATEFLASH": "Skateflash", "VOLTROCK": "Voltrock",
     "XIAOMI": "XIAOMI", "WISPEED": "Wispeed", "SABWAY": "Sabway",
+    "ZWHEEL": "ZWHEEL",
 }
 
 
@@ -36,7 +37,7 @@ def main():
     body_q = re.sub(r'([{,]\s*)([A-Za-z_][A-Za-z0-9_]*)\s*:', r'\1"\2":', m.group(1))
     body_q = re.sub(r",\s*$", "", body_q.strip())
     fichas = json.loads("[" + body_q + "]")
-    have = {f["marca"] + "|" + f["modelo"] for f in fichas}
+    have = {f["marca"] + "|" + f["cert"] for f in fichas}
 
     md = re.search(r"DGT_LIST\s*=\s*(\[.*?\]);", src, re.S)
     dgt = json.loads(md.group(1))
@@ -46,7 +47,7 @@ def main():
         if marca_dgt.upper() not in PROPER:
             continue
         marca = PROPER[marca_dgt.upper()]
-        if marca + "|" + modelo in have:
+        if marca + "|" + cert in have:
             continue
         new.append({
             "id": f"{slug(marca)}-{slug(modelo)}-{slug(cert)}"[:90],
