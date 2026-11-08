@@ -42,6 +42,21 @@ ofertas nuevas se dejan como estaban.
 Revisa siempre `merge_report.txt`: lineas `??` = emparejamiento dudoso
 (no se aplica), `SIN` = sin ficha coincidente.
 
+## Listado oficial DGT
+
+`dgt_update.py` descarga el listado de VMP de la DGT, compara con
+`DGT_LIST` y reescribe el listado en `data.js`:
+
+```bash
+python3 dgt_update.py                       # solo informa altas/bajas
+python3 dgt_update.py --apply               # actualiza DGT_LIST
+python3 dgt_update.py --apply --prune       # ademas retira fichas sin certificado vigente
+```
+
+Las fichas retiradas se guardan en `scraper/fichas_retiradas.json` por si
+la DGT vuelve a incluir el modelo. Tras aplicar, ejecutar `merge.py` y
+actualizar la fecha visible en `index.html` y `sitemap.xml`.
+
 ## Actualizacion periodica de precios
 
 ```bash
