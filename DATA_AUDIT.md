@@ -17,16 +17,16 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
 
 ## Resultado
 
-- **239 fichas completas** de 28 marcas en el comparador.
-- **399 modelos** se mantienen en el listado DGT; los 153 modelos sin ficha
+- **247 fichas completas** de 29 marcas en el comparador.
+- **399 modelos** se mantienen en el listado DGT; los 145 modelos sin ficha
   completa siguen apareciendo en la tabla oficial sin etiqueta `ficha`.
-- **182 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
+- **190 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
   - Se retiraron 32 imágenes repetidas, genéricas o sin uso.
   - Se corrigieron fotos cruzadas entre marcas (Ecoxtrem/Hiley/Kamikaze/
     Masscity/iScooter, ICe/NIU, Joyor/Urban Glide, Ninebot, ZWHEEL, etc.).
   - Se sustituyeron imágenes incorrectas (logo de Xiaomi en la 5 Max, banner
     de INMOTION Climber) por fotos del producto.
-- **152 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
+- **160 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
   enlaces por tienda).
 - **87 fichas** no tienen oferta observada en la última pasada de scraping;
   mantienen precio orientativo y enlace oficial/búsqueda directa.
@@ -217,6 +217,57 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
 - **Pendiente Adasmart (2):** Adasmart V (B1152) y Adasmart VE (B1153), por
   ambigüedad entre las versiones comerciales de 15,6 Ah y 22,5 Ah y los
   certificados de la DGT.
+
+## Actualización 2027-01-01: Ecoxtrem e ICE
+
+### Ecoxtrem
+
+- **10 fichas** que cubren **10 de 10 filas DGT** de Ecoxtrem. Se añaden 5
+  fichas nuevas y se corrige la potencia nominal de Bison (500 W según ficha
+  reducida VMP; 800 W es la potencia máxima comercial).
+- Nuevas fichas:
+  - Bison (A1085): 500/800 W, 48 V 13 Ah, 10", 23 kg, IPX4, 699 € tienda
+    oficial (precio rebajado desde 749 €).
+  - LINEAR (A1157): 350/700 W, 36 V 7,8 Ah, 10", 18,1 kg, IPX5, 349 € tienda
+    oficial.
+  - M41 ARMORED (A1224): 2 × 500 W (1000 W nominales / 3200 W pico), 60 V
+    20 Ah, 11", 36 kg, IP54, 1200 € tienda oficial.
+  - DEIMOS (A1229): 500/1000 W, 48 V 15 Ah, 10", 24 kg, IP54, 580 € tienda
+    oficial.
+  - DEIMOS DUAL (A1228): 2 × 500 W (1000 W nominales / 2000 W pico), 48 V
+    20 Ah, 10", 25 kg, 150 kg de carga, IP54, 649 € Taller del Patinete.
+- Fuentes: páginas oficiales de `ecoxtrem.com`, fichas reducidas VMP
+  descargables de `ecoxtrem.com/content/vmp` y ofertas de Taller del Patinete.
+  Se documentan las diferencias entre ficha reducida y ficha comercial
+  (autonomía/versiones de batería).
+- **Pendiente Ecoxtrem:** ninguno.
+
+### ICE
+
+- **3 fichas** que cubren **3 de 5 filas DGT** de ICe:
+  - Q3 EVOLUTION (A1065): 2 × 500 W (1000 W nominales / 2400 W pico), 48 V
+    15,6 Ah, 8,5", 26,5 kg, IPX4, 949 € tienda oficial.
+  - Q3 EVOLUTION ONE (A1066): 800 W nominales / 1000 W pico, 52 V 13 Ah,
+    8,5", 25 kg, IPX4, 849 € tienda oficial.
+  - M5 (A1013, nueva): 2 × 500 W (1000 W), 48 V 15,8 Ah, 10", 22 kg, IP54,
+    7 h de carga, 749 € en Imoveblue con stock (PVP oficial 1049 € agotado).
+- **Pendiente ICE (2):** Q5 EVOLUTION Versión 1.0 (A1067) y Q5 EVOLUTION versión
+  MAX (A1203). Hay conflicto entre tiendas sobre el certificado de las
+  versiones 2026 (A1067 en Imoveblue/E-planet/Battery Things frente a A1203 en
+  Patinete Store) y la versión MAX antigua aparece como no homologada en algún
+  comercio; no se asigna certificado sin confirmación oficial.
+
+### Segway (revisión)
+
+- Se mantiene en **8 de 12 filas DGT** cubiertas. No se añaden fichas nuevas:
+  - 051903E (B1164) corresponde a Ninebot E3 Go (versión UE/US 051903U/N),
+    con especificaciones públicas, pero todavía sin precio ni oferta en España.
+  - 051904E (B1165) sería E3 Go Plus, sin especificaciones públicas.
+  - 051802E (B1166) corresponde a la familia ZT3 Pro II/ZT3, sin precio ni
+    datos públicos en España.
+  - S100 (B1143) es canal B2B sin precio público.
+- **Pendiente Segway:** S100 (B1143), 051903E (B1164), 051904E (B1165) y
+  051802E (B1166).
 
 ## Pendiente
 
