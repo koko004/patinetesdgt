@@ -17,16 +17,16 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
 
 ## Resultado
 
-- **236 fichas completas** de 27 marcas en el comparador.
-- **399 modelos** se mantienen en el listado DGT; los 156 modelos sin ficha
+- **239 fichas completas** de 28 marcas en el comparador.
+- **399 modelos** se mantienen en el listado DGT; los 153 modelos sin ficha
   completa siguen apareciendo en la tabla oficial sin etiqueta `ficha`.
-- **179 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
+- **182 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
   - Se retiraron 32 imágenes repetidas, genéricas o sin uso.
   - Se corrigieron fotos cruzadas entre marcas (Ecoxtrem/Hiley/Kamikaze/
     Masscity/iScooter, ICe/NIU, Joyor/Urban Glide, Ninebot, ZWHEEL, etc.).
   - Se sustituyeron imágenes incorrectas (logo de Xiaomi en la 5 Max, banner
     de INMOTION Climber) por fotos del producto.
-- **149 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
+- **152 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
   enlaces por tienda).
 - **87 fichas** no tienen oferta observada en la última pasada de scraping;
   mantienen precio orientativo y enlace oficial/búsqueda directa.
@@ -203,6 +203,20 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
 - Nota: la ficha oficial de Mamba X-Trem Dual muestra por error el certificado
   A1071 (el de Mamba Lite); en la DGT la fila MAMBA X-TREM DUAL figura como
   A1180, que es el certificado usado en la tarjeta.
+
+## Actualización 2027-01-01: Adasmart
+
+- **3 fichas nuevas** de Adasmart con datos oficiales de `adasmart.es` y fichas
+  reducidas VMP:
+  - Adasmart X (B1067): 800 W nominales / 1200 W pico, 48 V 15,6 Ah, 10",
+    30,3 kg, IP54, 599 €.
+  - Adasmart XE (B1077): 800 W nominales / 1200 W pico, 48 V 23,4 Ah, 10",
+    31,35 kg, IP54, 699 €.
+  - Adasmart Tank (B1087): 2 × 500 W (2400 W pico), 48 V 23,4 Ah, 10",
+    38 kg, IP54, 1099 €.
+- **Pendiente Adasmart (2):** Adasmart V (B1152) y Adasmart VE (B1153), por
+  ambigüedad entre las versiones comerciales de 15,6 Ah y 22,5 Ah y los
+  certificados de la DGT.
 
 ## Pendiente
 
