@@ -17,16 +17,16 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
 
 ## Resultado
 
-- **223 fichas completas** de 26 marcas en el comparador.
-- **399 modelos** se mantienen en el listado DGT; los 169 modelos sin ficha
+- **230 fichas completas** de 26 marcas en el comparador.
+- **399 modelos** se mantienen en el listado DGT; los 162 modelos sin ficha
   completa siguen apareciendo en la tabla oficial sin etiqueta `ficha`.
-- **170 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
+- **173 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
   - Se retiraron 32 imágenes repetidas, genéricas o sin uso.
   - Se corrigieron fotos cruzadas entre marcas (Ecoxtrem/Hiley/Kamikaze/
     Masscity/iScooter, ICe/NIU, Joyor/Urban Glide, Ninebot, ZWHEEL, etc.).
   - Se sustituyeron imágenes incorrectas (logo de Xiaomi en la 5 Max, banner
     de INMOTION Climber) por fotos del producto.
-- **136 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
+- **143 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
   enlaces por tienda).
 - **87 fichas** no tienen oferta observada en la última pasada de scraping;
   mantienen precio orientativo y enlace oficial/búsqueda directa.
@@ -175,6 +175,22 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
   Ofertas con stock en tienda oficial y Taller del Patinete; KQi Air queda con
   precio orientativo y búsqueda en Amazon, y KQi 200F con PVP oficial (agotado
   en la tienda NIU en el momento de la auditoría).
+
+## Actualización 2027-01-01: MiniMotors
+
+- **17 fichas** que cubren **17 de 17 filas DGT** de MiniMotors.
+- Nueva ficha Dualtron Togo 36V 12Ah (A1132): 420/600 W, 36 V 12 Ah, 30 km,
+  9", doble tambor con regenerativa, doble muelle e IPX5, con oferta en
+  Dualtron España (599 €).
+- Mini Special separado correctamente en motor único y doble motor Long Body:
+  - Single: versiones 13 Ah (A1145), 17,5 Ah (A1146) y 21 Ah (A1147), 450 W
+    nominales / 1450 W de pico, 52 V, 9", 23 kg.
+  - Dual Long Body: versiones 12 Ah (A1148), 15,6 Ah (A1149) y 21 Ah (A1150),
+    2 × 450 W (900 W nominales) / 2900 W de pico, 52 V, 9", 27 kg.
+- Fuentes: catálogo y manuales oficiales de Dualtron/Minimotors, Dualtron
+  España y tiendas verificadas (Tecnología del Valle y Volta Movement, con
+  variantes y stock confirmados).
+- Se añadieron 3 imágenes nuevas (Togo y Mini Special single/dual).
 
 ## Pendiente
 
