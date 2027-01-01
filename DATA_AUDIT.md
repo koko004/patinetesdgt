@@ -17,16 +17,16 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
 
 ## Resultado
 
-- **247 fichas completas** de 29 marcas en el comparador.
-- **399 modelos** se mantienen en el listado DGT; los 145 modelos sin ficha
+- **253 fichas completas** de 30 marcas en el comparador.
+- **399 modelos** se mantienen en el listado DGT; los 139 modelos sin ficha
   completa siguen apareciendo en la tabla oficial sin etiqueta `ficha`.
-- **190 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
+- **196 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
   - Se retiraron 32 imágenes repetidas, genéricas o sin uso.
   - Se corrigieron fotos cruzadas entre marcas (Ecoxtrem/Hiley/Kamikaze/
     Masscity/iScooter, ICe/NIU, Joyor/Urban Glide, Ninebot, ZWHEEL, etc.).
   - Se sustituyeron imágenes incorrectas (logo de Xiaomi en la 5 Max, banner
     de INMOTION Climber) por fotos del producto.
-- **160 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
+- **166 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
   enlaces por tienda).
 - **87 fichas** no tienen oferta observada en la última pasada de scraping;
   mantienen precio orientativo y enlace oficial/búsqueda directa.
@@ -268,6 +268,48 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
   - S100 (B1143) es canal B2B sin precio público.
 - **Pendiente Segway:** S100 (B1143), 051903E (B1164), 051904E (B1165) y
   051802E (B1166).
+
+## Actualización 2027-01-02: Teverun, Rovoron, Masscity, Joyor y Odyssr
+
+- **Teverun completa 4 de 4 filas DGT** con la nueva ficha Fighter Mini Q
+  (B1100): 2 × 500 W (1000 W; 2500 W de pico según Teverun), 52 V 13 Ah
+  (676 Wh), 8,5", 25,3 kg, 50 km/h deslimitada, IPX5, 6 h de carga, 790 € en
+  Volt Urban. Fuente oficial `teverun.com/es/product/fighter-q`.
+- **Rovoron completa 5 de 5 filas DGT** con la ficha S7 84V (B1146):
+  2 × 2500 W (5000 W; 7600 W pico), 84 V 37,1 Ah (3116,4 Wh), 11", 49,5 kg,
+  120 kg de carga, 140 km, 100 km/h deslimitada, frenos hidráulicos NUTT de
+  4 pistones, suspensión regulable, IPX5, 9 h de carga, 2349 € en Ride & Roll
+  (también 2399 € en tienda oficial Rovoron).
+- **Masscity completa 3 de 3 filas DGT**:
+  - Blade M10 PRO (A1086): 2 × 500 W (1000 W; 2400 W pico), 48 V 15,6 Ah
+    (748,8 Wh), 9", 27 kg, 120 kg de carga, 50 km, discos mecánicos,
+    suspensión de muelles, 7 h de carga, 779,40 € en Turbohobby (liquidación
+    con stock; también 999 € en Imoveblue).
+  - Blade M10 (A1088): 500 W (1200 W pico), 48 V 10,4 Ah (499,2 Wh), 9",
+    23 kg, 120 kg de carga, discos mecánicos + E-ABS, suspensión de muelles,
+    950 € en Voltion con stock.
+  - **Salvedad Masscity:** el fabricante y el manual oficial no publican
+    índice IP; ambas fichas usan `No especificada` en lugar de inventar una
+    certificación. Tampoco se publica la autonomía del M10: se usa 35 km
+    (estimación por capacidad de batería respecto al M10 PRO) y 5 h de carga
+    estimadas para 10,4 Ah con cargador de 2 A. Los modelos 2025 de algunos
+    comercios citan ruedas de 10", mientras el manual/Turbohobby/Voltion
+    indican 9×3"; se usan las medidas del manual y del certificado.
+- **Joyor completa 6 de 6 filas DGT** con C10 (A1153): 500 W (800 W máximo),
+  48 V 10,4 Ah (499,2 Wh), 10", 19,5 kg, 120 kg de carga, 40 km, doble disco,
+  suspensión delantera hidráulica, IPX4, 6 h de carga, 549 € en la tienda
+  oficial Joyor y en Imoveblue. Se documenta la discrepancia de peso (19,5 kg
+  en la ficha UE oficial frente a 19 kg en tiendas) y de tiempo de carga
+  (5-7 h en PcComponentes frente a 12-14 h en la ficha global antigua).
+- **Odyssr completa 1 de 1 fila DGT** con Rodeo 52V (B1144). El certificado
+  B1144 cubre Rodeo Mono y Rodeo Dual (ambos en Imoveblue); la ficha usa el
+  **Rodeo Mono**: 800 W (1200 W pico), 52 V 18 Ah (936 Wh), 10", 28 kg,
+  120 kg de carga, 60 km, 45 km/h deslimitada, discos mecánicos + freno
+  eléctrico, suspensión de muelles delantera y trasera, IPX5, 9 h de carga,
+  790 € en Imoveblue y 890 € en Volt Urban.
+- **Sigue pendiente VANKUS (6 filas)**, que usa denominaciones Teverun para
+  versiones antiguas (Blade Mini/Pro y Fighter Mini/+ /27Ah).
+- **Pendiente tras este lote:** 139 filas DGT.
 
 ## Pendiente
 
