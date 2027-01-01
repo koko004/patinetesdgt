@@ -41,7 +41,7 @@ sobrescribir con `CHROME_PATH`). Ver detalles y flujo de actualización en
 
 ## Datos y fechas
 
-- Listado DGT: 08/11/2026 (399 modelos). El comparador muestra solo las 209
+- Listado DGT: 08/11/2026 (399 modelos). El comparador muestra solo las 223
   fichas con datos completos y foto verificada (ver `DATA_AUDIT.md`).
 - Precios orientativos de tiendas españolas; cada ficha indica si el precio es
   estimado o procede de una oferta observada.

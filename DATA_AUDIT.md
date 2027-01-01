@@ -17,18 +17,18 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
 
 ## Resultado
 
-- **209 fichas completas** de 26 marcas en el comparador.
-- **399 modelos** se mantienen en el listado DGT; los 185 modelos sin ficha
+- **223 fichas completas** de 26 marcas en el comparador.
+- **399 modelos** se mantienen en el listado DGT; los 169 modelos sin ficha
   completa siguen apareciendo en la tabla oficial sin etiqueta `ficha`.
-- **157 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
+- **170 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
   - Se retiraron 32 imágenes repetidas, genéricas o sin uso.
   - Se corrigieron fotos cruzadas entre marcas (Ecoxtrem/Hiley/Kamikaze/
     Masscity/iScooter, ICe/NIU, Joyor/Urban Glide, Ninebot, ZWHEEL, etc.).
   - Se sustituyeron imágenes incorrectas (logo de Xiaomi en la 5 Max, banner
     de INMOTION Climber) por fotos del producto.
-- **124 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
+- **136 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
   enlaces por tienda).
-- **85 fichas** no tienen oferta observada en la última pasada de scraping;
+- **87 fichas** no tienen oferta observada en la última pasada de scraping;
   mantienen precio orientativo y enlace oficial/búsqueda directa.
 
 ## Datos corregidos/extraídos de fuentes oficiales o verificables
@@ -144,6 +144,37 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
   IPX5 (manual), frente a una tabla del manual que conserva 48 V / 960 Wh;
   se documenta la discrepancia y se prioriza la ficha comercial vigente.
 - **Pendiente ZWHEEL:** ninguno.
+
+## Actualización 2027-01-01: Ninebot, SmartGyro y NIU
+
+### Ninebot
+
+- **11 fichas** que cubren **11 de 11 filas DGT** de Ninebot.
+- 5 fichas nuevas de la serie F2: F2 E (B1002), F2 Plus E (B1003), F2 Pro E
+  (B1004), F2 E II (B1103) y F2 Pro E II (B1104), con datos de las fichas
+  oficiales de Segway España y ofertas verificadas con stock (E-Planet,
+  Imoveblue y Taller del Patinete).
+- Se diferencian las versiones II: F2 E II amplía autonomía a 55 km y añade
+  suspensión delantera de doble muelle; F2 Pro E II llega a 65 km, 450/900 W,
+  460 Wh y 17,8 kg.
+
+### SmartGyro
+
+- **30 fichas** que cubren **30 de 30 filas DGT** de SmartGyro.
+- Nueva ficha SmartGyro Street (DGT SX300, A1151): 500 W, 48 V 13,5 Ah
+  (648 Wh), 50 km, 20 kg, ruedas de 12", triple frenada con regenerativa,
+  suspensión delantera y trasera helicoidal e IPX4, con oferta en MyUrbanScoot.
+
+### NIU
+
+- **10 fichas** que cubren **12 de 12 filas DGT** de NIU (se añaden 8 fichas).
+- Nuevas fichas: KQi Air (B1042), KQi Air X (B1043), KQi 100P (B1082),
+  KQi 100F (B1083), KQi 200P (B1110), KQi 200F (B1111) y KQi 300P/300X con
+  certificados agrupados (B1053 + B1129 y B1054 + B1128).
+- Fuentes: tienda oficial NIU España (`shopeu.niu.com`) y Taller del Patinete.
+  Ofertas con stock en tienda oficial y Taller del Patinete; KQi Air queda con
+  precio orientativo y búsqueda en Amazon, y KQi 200F con PVP oficial (agotado
+  en la tienda NIU en el momento de la auditoría).
 
 ## Pendiente
 
