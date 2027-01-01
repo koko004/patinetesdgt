@@ -17,16 +17,16 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
 
 ## Resultado
 
-- **230 fichas completas** de 26 marcas en el comparador.
-- **399 modelos** se mantienen en el listado DGT; los 162 modelos sin ficha
+- **236 fichas completas** de 27 marcas en el comparador.
+- **399 modelos** se mantienen en el listado DGT; los 156 modelos sin ficha
   completa siguen apareciendo en la tabla oficial sin etiqueta `ficha`.
-- **173 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
+- **179 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
   - Se retiraron 32 imágenes repetidas, genéricas o sin uso.
   - Se corrigieron fotos cruzadas entre marcas (Ecoxtrem/Hiley/Kamikaze/
     Masscity/iScooter, ICe/NIU, Joyor/Urban Glide, Ninebot, ZWHEEL, etc.).
   - Se sustituyeron imágenes incorrectas (logo de Xiaomi en la 5 Max, banner
     de INMOTION Climber) por fotos del producto.
-- **143 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
+- **149 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
   enlaces por tienda).
 - **87 fichas** no tienen oferta observada en la última pasada de scraping;
   mantienen precio orientativo y enlace oficial/búsqueda directa.
@@ -191,6 +191,18 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
   España y tiendas verificadas (Tecnología del Valle y Volta Movement, con
   variantes y stock confirmados).
 - Se añadieron 3 imágenes nuevas (Togo y Mini Special single/dual).
+
+## Actualización 2027-01-01: Olsson
+
+- **6 fichas** que cubren **6 de 6 filas DGT** de Olsson, con datos y precios
+  nuevos (no se usan las variantes Seminuevo) de la tienda oficial:
+  - Fresh (A1047, versiones Wild Red/Neon/Pulse/Azur/Nature), Fresh Slim
+    (A1117), Fresh Advanced (A1069), Mamba Lite (A1071), Mamba X-Trem Dual
+    (A1180) y Quantum (A1184).
+- Se añadieron 6 imágenes de producto de la propia web oficial.
+- Nota: la ficha oficial de Mamba X-Trem Dual muestra por error el certificado
+  A1071 (el de Mamba Lite); en la DGT la fila MAMBA X-TREM DUAL figura como
+  A1180, que es el certificado usado en la tarjeta.
 
 ## Pendiente
 
