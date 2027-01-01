@@ -146,6 +146,7 @@ def main():
             {"t": o["tienda"], "u": o["url"], "p": o["precio"]})
 
     changed = 0
+    stale = 0
     for f in fichas:
         if f["id"] in by_ficha:
             offs = sorted(by_ficha[f["id"]], key=lambda o: o["p"])
@@ -161,9 +162,19 @@ def main():
             f["tienda"] = uniq[0]["t"]
             f["buy"] = uniq[0]["u"]
             changed += 1
+        elif f.get("ofertas"):
+            # la ficha tenia ofertas de una pasada anterior que ya no aparecen
+            # en ofertas.json: no mantener precios/enlaces caducados
+            f.pop("ofertas", None)
+            f["precio"] = None
+            f["precioEst"] = False
+            f["tienda"] = None
+            f["buy"] = None
+            stale += 1
 
     rep = [f"# fichas actualizadas: {changed}/{len(fichas)}",
-           f"# ofertas emparejadas: {len(matched)}/{len(ofertas)}", ""] + report
+           f"# ofertas emparejadas: {len(matched)}/{len(ofertas)}",
+           f"# fichas sin ofertas vigentes (limpiadas): {stale}", ""] + report
     (BASE / "merge_report.txt").write_text("\n".join(rep), encoding="utf-8")
     print("\n".join(rep[:3]))
     print(f"informe completo -> scraper/merge_report.txt")

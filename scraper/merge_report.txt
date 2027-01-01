@@ -1,5 +1,6 @@
-# fichas actualizadas: 90/333
+# fichas actualizadas: 90/327
 # ofertas emparejadas: 196/520
+# fichas sin ofertas vigentes (limpiadas): 3
 
 OK  [0.8] cecotec | Bongo D20E Connected Patinete eléctrico ligero con potencia máxima de 500 W y una velocidad máxima de 20 km/h y hasta 20 | 159.0 EUR -> cecotec-d20e-connected-a1169
 OK  [0.8] cecotec | Bongo D20E Connected + Phone holder Patinete eléctrico ligero con potencia máxima de 500 W y una velocidad máxima de 20 | 199.0 EUR -> cecotec-d20e-connected-a1169

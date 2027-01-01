@@ -12,11 +12,11 @@ Uso:
 
 Requisitos: pip install playwright  (navegador: Chrome del sistema)
 """
-import json, re, sys, time
+import json, os, re, sys, time
 from pathlib import Path
 from urllib.parse import urljoin
 
-CHROME = "/opt/google/chrome/chrome"
+CHROME = os.environ.get("CHROME_PATH") or os.environ.get("CHROME") or "/opt/google/chrome/chrome"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36")
 BASE = Path(__file__).parent
@@ -41,7 +41,12 @@ def parse_price(txt):
     if not txt:
         return None
     vals = []
-    for m in PRICE_RE.finditer(txt.replace("\u00a0", " ")):
+    clean_txt = txt.replace("\u00a0", " ")
+    for m in PRICE_RE.finditer(clean_txt):
+        # descarta cuotas de financiacion ("29,90 EUR/mes", "al mes", "cuota"...)
+        tail = clean_txt[m.end():m.end() + 16]
+        if re.match(r"\s*(?:/\s*mes|al\s+mes|cuota|meses?\b)", tail, re.I):
+            continue
         num = (m.group(1) or m.group(2)).replace(" ", "").replace(".", "").replace(",", ".")
         try:
             v = float(num)
@@ -290,13 +295,18 @@ def main():
         shops = [s for s in shops if s["tienda"] == only]
     from playwright.sync_api import sync_playwright
     all_items = []
+    failed_slots = set()
     with sync_playwright() as p:
-        browser = p.chromium.launch(
-            executable_path=CHROME, headless=True,
+        launch_kwargs = dict(
+            headless=True,
             args=["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"])
+        if Path(CHROME).exists():
+            launch_kwargs["executable_path"] = CHROME
+        browser = p.chromium.launch(**launch_kwargs)
         ctx = browser.new_context(user_agent=UA, locale="es-ES")
         page = ctx.new_page()
         for s in shops:
+            slot = s.get("slot", s["tienda"])
             try:
                 print(f"[scrape] {s['tienda']} ...", flush=True)
                 if "collect" in s:
@@ -319,11 +329,15 @@ def main():
                 (BASE / f"ofertas_{slot}.json").write_text(
                     json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
             except Exception as e:
-                print(f"  !! error {s['tienda']}: {e}", flush=True)
+                failed_slots.add(slot)
+                print(f"  !! error {s['tienda']}: {e} (se omite su fichero antiguo)", flush=True)
         browser.close()
     # combina todos los ficheros por tienda (persisten entre pasadas)
     for f in sorted(BASE.glob("ofertas_*.json")):
         if f.name == "ofertas.json":
+            continue
+        slot = f.stem[len("ofertas_"):]
+        if slot in failed_slots:
             continue
         try:
             all_items.extend(json.loads(f.read_text(encoding="utf-8")))

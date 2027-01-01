@@ -1,23 +1,61 @@
-const grid=document.getElementById('grid'),count=document.getElementById('count'),
-q=document.getElementById('q'),fMarca=document.getElementById('f-marca'),
-fPot=document.getElementById('f-pot'),
-fOrden=document.getElementById('f-orden'),fFicha=document.getElementById('f-ficha'),
-stats=document.getElementById('stats'),dgtBody=document.getElementById('dgt-body'),
-q2=document.getElementById('q2'),modalBg=document.getElementById('modal-bg'),modal=document.getElementById('modal');
+const $=id=>document.getElementById(id);
+const grid=$('grid'),count=$('count'),q=$('q'),fMarca=$('f-marca'),fPot=$('f-pot'),
+  fOrden=$('f-orden'),fFicha=$('f-ficha'),stats=$('stats'),dgtBody=$('dgt-body'),
+  q2=$('q2'),modalBg=$('modal-bg'),modal=$('modal'),cmpBg=$('cmp-bg');
 
-const marcas=[...new Set(DGT_LIST.map(r=>r[0]))].sort((a,b)=>a.localeCompare(b,'es'));
-const FICHAS=new Set(ENRICHED.map(e=>e.marca+'|'+e.modelo));
+const ESC_MAP={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>ESC_MAP[c]);
+const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const normKey=s=>norm(s).replace(/[^a-z0-9]+/g,' ').trim();
+const safeUrl=u=>{
+  if(typeof u!=='string'||!u.trim())return '';
+  const s=u.trim();
+  try{
+    const x=new URL(s,location.href);
+    if(x.protocol!=='http:'&&x.protocol!=='https:'&&x.protocol!=='file:')return '';
+    // conserva rutas relativas (imagenes locales) y devuelve absolutas para enlaces externos
+    return /^[a-z][a-z0-9+.-]*:/i.test(s)?x.href:s;
+  }catch(e){return '';}
+};
 const fmt=(v,u)=> (v===null||v===undefined||v==='')?'—':(u?v+' '+u:v);
-const priceB=e=>{const o=bestOffer(e);return o.p===null?'<b>A consultar</b>':`<b>${e.precioEst?'≈':''}${o.p} €</b>`;};
-const bestOffer=e=>{if(e.ofertas&&e.ofertas.length){const v=e.ofertas.filter(o=>o.p!=null).sort((a,b)=>a.p-b.p)[0];if(v)return v;}return {t:e.tienda,u:e.buy,p:e.precio};};
-const offerLinks=e=>{if(!(e.ofertas&&e.ofertas.length))return fmt(e.tienda);return `<span class="offers">${e.ofertas.slice().sort((a,b)=>(a.p??1e12)-(b.p??1e12)).map(o=>`<a target="_blank" rel="noopener" href="${o.u}">${o.t}${o.p!=null?` <small>${o.p} €</small>`:''}</a>`).join('')}</span>`;};
+const priceB=e=>{const o=bestOffer(e);return o.p===null?'<b>A consultar</b>':`<b>${e.precioEst?'≈':''}${esc(o.p)} €</b>`;};
+const bestOffer=e=>{
+  if(e.ofertas&&e.ofertas.length){
+    const v=e.ofertas.filter(o=>o.p!=null).sort((a,b)=>a.p-b.p)[0];
+    if(v)return v;
+  }
+  return {t:e.tienda||'',u:safeUrl(e.buy),p:e.precio??null};
+};
+const offerLinks=e=>{
+  if(!(e.ofertas&&e.ofertas.length))return esc(fmt(e.tienda));
+  const links=e.ofertas.slice().sort((a,b)=>(a.p??1e12)-(b.p??1e12)).map(o=>{
+    const u=safeUrl(o.u);
+    const label=`${esc(o.t)}${o.p!=null?` <small>${esc(o.p)} €</small>`:''}`;
+    return u?`<a target="_blank" rel="noopener" href="${esc(u)}">${label}</a>`:label;
+  }).join('');
+  return `<span class="offers">${links||'—'}</span>`;
+};
+const imgTag=(src,alt,cls)=>{
+  const u=safeUrl(src);if(!u)return '';
+  return `<img${cls?` class="${esc(cls)}"`:''} loading="lazy" decoding="async" src="${esc(u)}" alt="${esc(alt)}" onerror="this.remove()">`;
+};
+
+const marcas=[...new Set(ENRICHED.map(e=>e.marca))].sort((a,b)=>a.localeCompare(b,'es'));
+const enrichedBM=new Set(ENRICHED.map(e=>normKey(e.marca)+'|'+normKey(e.modelo)));
+const enrichedCerts=new Set();
+ENRICHED.forEach(e=>String(e.cert||'').split(',').forEach(c=>{const k=normKey(c);if(k)enrichedCerts.add(k);}));
+const rowHasFicha=r=>{
+  const certs=String(r[2]||'').split(',').map(normKey).filter(Boolean);
+  if(certs.some(c=>enrichedCerts.has(c)))return true;
+  return enrichedBM.has(normKey(r[0])+'|'+normKey(r[1]));
+};
+
 const FEAT=new Set();
 const ipxLevel=s=>{if(!s)return -1;const m=/IPX?(\d)(\d)?/i.exec(s);if(!m)return -1;return m[2]?+m[2]:+m[1];};
 const hasDoubleSusp=s=>!!s&&(/tras/i.test(s)||/dual/i.test(s)||/damping/i.test(s)||/4 brazos/i.test(s)||/offroad/i.test(s));
 const R={precio:{lo:0,hi:4000,min:0,max:4000,on:false},aut:{lo:0,hi:150,min:0,max:150,on:false},vel:{lo:0,hi:120,min:0,max:120,on:false}};
 function dualSlider(key,fmtVal,step){
-  const lo=document.getElementById('r-'+key+'-lo'),hi=document.getElementById('r-'+key+'-hi'),
-        fill=document.getElementById('r-'+key+'-fill'),val=document.getElementById('r-'+key+'-val');
+  const lo=$('r-'+key+'-lo'),hi=$('r-'+key+'-hi'),fill=$('r-'+key+'-fill'),val=$('r-'+key+'-val');
   function render(){
     let a=+lo.value,b=+hi.value;
     if(a>b-step){if(document.activeElement===lo){a=b-step;lo.value=a;}else{b=a+step;hi.value=b;}}
@@ -33,9 +71,10 @@ dualSlider('precio',(a,b)=>a+' – '+b+' €',50);
 dualSlider('aut',(a,b)=>a+' – '+b+' km',5);
 dualSlider('vel',(a,b)=>a+' – '+b+' km/h',5);
 [['precio',0,4000],['aut',0,150],['vel',0,120]].forEach(([k,a,b])=>{
-  const st=R[k],p=x=>((x-st.min)/(st.max-st.min)*100),f=document.getElementById('r-'+k+'-fill');
+  const st=R[k],p=x=>((x-st.min)/(st.max-st.min)*100),f=$('r-'+k+'-fill');
   f.style.left=p(a)+'%';f.style.right=(100-p(b))+'%';});
-let CMP=[];try{CMP=JSON.parse(localStorage.getItem('patdgt_cmp')||'[]');}catch(e){CMP=[];}
+
+let CMP=[];try{CMP=JSON.parse(localStorage.getItem('patdgt_cmp')||'[]');if(!Array.isArray(CMP))CMP=[];}catch(e){CMP=[];}
 const CMPSAVE=()=>{try{localStorage.setItem('patdgt_cmp',JSON.stringify(CMP));}catch(e){}};
 const CMPROWS=[
  ['Precio',e=>{const o=bestOffer(e);return o.p===null?'A consultar':(e.precioEst?'≈':'')+o.p+' €';},'min',e=>bestOffer(e).p],
@@ -55,6 +94,19 @@ const CMPROWS=[
  ['Certificado VMP',e=>e.cert,null,null],
  ['Tiendas',e=>offerLinks(e),null,null]
 ];
+let lastFocus=null;
+function openOverlay(el){
+  lastFocus=document.activeElement;
+  el.classList.add('open');el.setAttribute('aria-hidden','false');
+  const focusable=el.querySelector('button,a[href],input,select,[tabindex]');
+  if(focusable)focusable.focus();
+}
+function closeOverlay(el){
+  if(!el)return;
+  el.classList.remove('open');el.setAttribute('aria-hidden','true');
+  if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();
+  lastFocus=null;
+}
 function bestIdx(items,dir,numFn){
   if(!dir)return -1;
   let bi=-1,bv=null,n=0;
@@ -65,126 +117,165 @@ function bestIdx(items,dir,numFn){
 function openCompare(){
   const items=CMP.map(id=>ENRICHED.find(e=>e.id===id)).filter(Boolean);
   if(!items.length)return;
-  const cm=document.getElementById('cmp-modal');
-  let h=`<h2 class="cmp-title">Tabla comparativa</h2><div class="cmp-wrap"><table class="cmp-table"><thead><tr><th>Producto</th>${items.map(e=>`<th>${e.marca}<br>${e.modelo}</th>`).join('')}</tr></thead><tbody>`;
-  h+=`<tr><td>Foto</td>${items.map(e=>`<td>${e.img?`<img src="${e.img}" alt="" loading="lazy" onerror="this.remove()">`:'🛴'}</td>`).join('')}</tr>`;
+  const cm=$('cmp-modal');
+  let h=`<h2 class="cmp-title" id="cmp-title">Tabla comparativa</h2><div class="cmp-wrap"><table class="cmp-table"><thead><tr><th>Producto</th>${items.map(e=>`<th>${esc(e.marca)}<br>${esc(e.modelo)}</th>`).join('')}</tr></thead><tbody>`;
+  h+=`<tr><td>Foto</td>${items.map(e=>`<td>${imgTag(e.img,`${e.marca} ${e.modelo}`)||'🛴'}</td>`).join('')}</tr>`;
   CMPROWS.forEach(([label,fn,dir,numFn])=>{
     const bi=bestIdx(items,dir,numFn);
-    h+=`<tr><td>${label}</td>${items.map((e,i)=>`<td${i===bi?' class="best"':''}>${fn(e)}</td>`).join('')}</tr>`;
+    const isHtml=label==='Tiendas';
+    h+=`<tr><td>${esc(label)}</td>${items.map((e,i)=>`<td${i===bi?' class="best"':''}>${isHtml?fn(e):esc(fn(e))}</td>`).join('')}</tr>`;
   });
-  h+=`<tr><td>Comprar</td>${items.map(e=>`<td><a class="cmp-buy" target="_blank" rel="noopener" href="${bestOffer(e).u}">🛒 Ver ofertas</a></td>`).join('')}</tr>`;
-  h+=`</tbody></table></div><div class="buybox"><button class="btn-sm detail" id="cmp-close">Cerrar</button></div>`;
+  h+=`<tr><td>Comprar</td>${items.map(e=>{
+    const o=bestOffer(e),u=safeUrl(o.u);
+    return `<td>${u?`<a class="cmp-buy" target="_blank" rel="noopener" href="${esc(u)}">🛒 Ver ofertas</a>`:'<span class="muted">Sin oferta</span>'}</td>`;
+  }).join('')}</tr>`;
+  h+=`</tbody></table></div><div class="buybox"><button type="button" class="btn-sm detail" data-close="cmp-bg">Cerrar</button></div>`;
   cm.innerHTML=h;
-  document.getElementById('cmp-bg').classList.add('open');
-  document.getElementById('cmp-close').onclick=()=>document.getElementById('cmp-bg').classList.remove('open');
+  openOverlay(cmpBg);
 }
 function renderCmpBar(){
-  const bar=document.getElementById('cmp-bar');
+  const bar=$('cmp-bar');
   bar.classList.toggle('open',CMP.length>0);
-  document.getElementById('cmp-count').textContent=CMP.length?`${CMP.length}/4 en comparativa`:'';
+  $('cmp-count').textContent=CMP.length?`${CMP.length}/4 en comparativa`:'';
 }
 function toggleCmp(id){
   const i=CMP.indexOf(id);
   if(i>=0)CMP.splice(i,1);
-  else{if(CMP.length>=4){document.getElementById('cmp-count').textContent='Máximo 4 modelos';return;}CMP.push(id);}
+  else{
+    if(CMP.length>=4){
+      $('cmp-count').textContent='Máximo 4 modelos';
+      setTimeout(renderCmpBar,1600);
+      return;
+    }
+    CMP.push(id);
+  }
   CMPSAVE();renderCmpBar();
-  document.querySelectorAll('[data-cmp="'+id+'"]').forEach(b=>{const on=CMP.includes(id);b.classList.toggle('on',on);b.textContent=on?'✓':'＋';});
+  document.querySelectorAll('[data-cmp]').forEach(b=>{
+    if(b.getAttribute('data-cmp')!==id)return;
+    const on=CMP.includes(id);b.classList.toggle('on',on);b.textContent=on?'✓':'＋';
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.setAttribute('aria-label',on?'Quitar de la comparativa':'Añadir a la comparativa');
+  });
 }
-document.getElementById('cmp-open').onclick=openCompare;
-document.getElementById('cmp-clear').onclick=()=>{CMP=[];CMPSAVE();renderCmpBar();applyFilters();};
-document.getElementById('cmp-bg').addEventListener('click',e=>{if(e.target.id==='cmp-bg')e.target.classList.remove('open');});
+$('cmp-open').addEventListener('click',openCompare);
+$('cmp-clear').addEventListener('click',()=>{CMP=[];CMPSAVE();renderCmpBar();applyFilters();});
+cmpBg.addEventListener('click',e=>{if(e.target===cmpBg)closeOverlay(cmpBg);});
+modalBg.addEventListener('click',e=>{if(e.target===modalBg)closeOverlay(modalBg);});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-close]');
+  if(b)closeOverlay($(b.getAttribute('data-close')));
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Tab'){
+    const open=document.querySelector('.modal-bg.open');
+    if(!open)return;
+    const f=[...open.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null);
+    if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    return;
+  }
+  if(e.key!=='Escape')return;
+  if(modalBg.classList.contains('open'))closeOverlay(modalBg);
+  else if(cmpBg.classList.contains('open'))closeOverlay(cmpBg);
+});
 marcas.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;fMarca.appendChild(o);});
 
-const minP=Math.min(...ENRICHED.map(e=>e.precio)),maxA=Math.max(...ENRICHED.map(e=>e.autonomia));
-stats.innerHTML=`<div class="stat"><b>${ENRICHED.length}</b><span>fichas completas</span></div>
+stats.innerHTML=`<div class="stat"><b>${ENRICHED.length}</b><span>fichas de modelos</span></div>
 <div class="stat"><b>${DGT_LIST.length}</b><span>modelos DGT</span></div>
 <div class="stat"><b>${new Set(DGT_LIST.map(r=>r[0])).size}</b><span>marcas DGT</span></div>
 <div class="stat"><b>25 km/h</b><span>límite legal VMP</span></div>`;
-document.getElementById('total-dgt').textContent=`(${DGT_LIST.length} modelos)`;
+$('total-dgt').textContent=`(${DGT_LIST.length} modelos)`;
 
 function cardHTML(e){
-const ph=e.img?`<img loading="lazy" src="${e.img}" alt="${e.marca} ${e.modelo}" onerror="this.remove()">`:'';
-return `<div class="card"><div class="photo"><span>🛴</span>${ph}<button class="cmp-toggle${CMP.includes(e.id)?' on':''}" data-cmp="${e.id}" title="Añadir a la comparativa">${CMP.includes(e.id)?'✓':'＋'}</button></div><div class="card-top"><div class="brand">${e.marca}</div>
-<h3>${e.modelo}</h3><span class="cert">Cert. VMP ${e.cert}</span></div>
+  const o=bestOffer(e),u=safeUrl(o.u);
+  const ph=imgTag(e.img,`${e.marca} ${e.modelo}`);
+  const inCmp=CMP.includes(e.id);
+  const buy=u
+    ?`<a class="btn-sm buy" target="_blank" rel="noopener" href="${esc(u)}">${o.p!=null?'🛒 Comprar':'🔎 Ver tienda'}</a>`
+    :'<span class="btn-sm buy disabled" aria-disabled="true">Sin oferta</span>';
+  return `<div class="card"><div class="photo"><span>🛴</span>${ph}<button type="button" class="cmp-toggle${inCmp?' on':''}" data-cmp="${esc(e.id)}" aria-pressed="${inCmp?'true':'false'}" aria-label="${inCmp?'Quitar de la comparativa':'Añadir a la comparativa'}" title="Añadir a la comparativa">${inCmp?'✓':'＋'}</button></div><div class="card-top"><div class="brand">${esc(e.marca)}</div>
+<h3>${esc(e.modelo)}</h3><span class="cert">Cert. VMP ${esc(e.cert)}</span></div>
 <div class="specs"><div class="spec">${priceB(e)}<span>Precio ${e.precioEst?'estimado':'aprox.'}</span></div>
-<div class="spec"><b>${fmt(e.autonomia,'km')}</b><span>Autonomía</span></div>
-<div class="spec"><b>${e.potMax!=null?fmt(e.potMax,'W'):fmt(e.potNom,'W')}</b><span>${e.potMax!=null?`Potencia máx${e.potNom?' ('+e.potNom+' nom)':''}`:'Potencia nominal'}</span></div>
-<div class="spec"><b>${fmt(e.batWh,'Wh')}</b><span>Batería${e.volt?' '+e.volt+'V':''}</span></div>
+<div class="spec"><b>${esc(fmt(e.autonomia,'km'))}</b><span>Autonomía</span></div>
+<div class="spec"><b>${e.potMax!=null?esc(fmt(e.potMax,'W')):esc(fmt(e.potNom,'W'))}</b><span>${e.potMax!=null?`Potencia máx${e.potNom?' ('+esc(e.potNom)+' nom)':''}`:'Potencia nominal'}</span></div>
+<div class="spec"><b>${esc(fmt(e.batWh,'Wh'))}</b><span>Batería${e.volt?' '+esc(e.volt)+'V':''}</span></div>
 <div class="spec"><b>25 km/h</b><span>Vel. legal DGT</span></div>
-<div class="spec"><b>${fmt(e.velReal,'km/h')}</b><span>Vel. real hardware</span></div></div>
-<div class="price-row"><span class="store">🛒 ${bestOffer(e).t||''}</span></div>
-<div class="card-actions"><a class="btn-sm buy" target="_blank" rel="noopener" href="${bestOffer(e).u}">🛒 Comprar</a>
-<button class="btn-sm detail" data-id="${e.id}">Ficha</button></div></div>`;
+<div class="spec"><b>${esc(fmt(e.velReal,'km/h'))}</b><span>Vel. real hardware</span></div></div>
+<div class="price-row"><span class="store">🛒 ${esc(o.t||'')}</span></div>
+<div class="card-actions">${buy}
+<button type="button" class="btn-sm detail" data-id="${esc(e.id)}">Ficha</button></div></div>`;
 }
 function applyFilters(){
-let t=q.value.toLowerCase(),list=ENRICHED.filter(e=>{
-if(fFicha.checked&&bestOffer(e).p===null)return false;
-if(fMarca.value&&e.marca!==fMarca.value)return false;
-if(t&&!(e.marca+' '+e.modelo).toLowerCase().includes(t))return false;
-if(R.precio.on){const bp=bestOffer(e).p;if(bp===null||bp<R.precio.lo||bp>R.precio.hi)return false;}
-if(R.aut.on&&(e.autonomia===null||e.autonomia===undefined||e.autonomia<R.aut.lo||e.autonomia>R.aut.hi))return false;
-if(R.vel.on&&(e.velReal===null||e.velReal===undefined||e.velReal<R.vel.lo||e.velReal>R.vel.hi))return false;
-if(FEAT.has('nutt')&&!(e.frenos&&/nutt/i.test(e.frenos)))return false;
-if(FEAT.has('zoom')&&!(e.frenos&&/zoom/i.test(e.frenos)))return false;
-if(FEAT.has('hidr')&&!(e.frenos&&/hidr/i.test(e.frenos)))return false;
-if(FEAT.has('r10')&&!(e.rueda!=null&&e.rueda>=10&&e.rueda<11))return false;
-if(FEAT.has('r11')&&!(e.rueda!=null&&e.rueda>=11&&e.rueda<12))return false;
-if(FEAT.has('ipx5')&&ipxLevel(e.ipx)<5)return false;
-if(FEAT.has('ipx6')&&ipxLevel(e.ipx)<6)return false;
-if(FEAT.has('doble')&&!hasDoubleSusp(e.susp))return false;
-if(fPot.value){const[a,b]=fPot.value.split('-').map(Number);if(e.potMax===null||e.potMax===undefined||e.potMax<a||e.potMax>b)return false;}
-return true;});
-const num=(v,d)=> (v===null||v===undefined)?d:v;
-if(fOrden.value==='precio-asc')list.sort((a,b)=>num(bestOffer(a).p,1e12)-num(bestOffer(b).p,1e12));
-if(fOrden.value==='precio-desc')list.sort((a,b)=>num(bestOffer(b).p,-1)-num(bestOffer(a).p,-1));
-if(fOrden.value==='autonomia-desc')list.sort((a,b)=>num(b.autonomia,-1)-num(a.autonomia,-1));
-if(fOrden.value==='potencia-desc')list.sort((a,b)=>num(b.potMax,-1)-num(a.potMax,-1));
-if(fOrden.value==='velreal-desc')list.sort((a,b)=>num(b.velReal,-1)-num(a.velReal,-1));
-count.textContent=`Mostrando ${list.length} patinetes con ficha completa (de ${DGT_LIST.length} homologados DGT)`;
-grid.innerHTML=list.map(cardHTML).join('')||'<p>Sin resultados. Prueba con otra búsqueda.</p>';
+  let t=normKey(q.value),list=ENRICHED.filter(e=>{
+    if(fFicha.checked&&bestOffer(e).p===null)return false;
+    if(fMarca.value&&norm(e.marca)!==norm(fMarca.value))return false;
+    if(t&&!normKey(e.marca+' '+e.modelo).includes(t))return false;
+    if(R.precio.on){const bp=bestOffer(e).p;if(bp===null||bp<R.precio.lo||bp>R.precio.hi)return false;}
+    if(R.aut.on&&(e.autonomia===null||e.autonomia===undefined||e.autonomia<R.aut.lo||e.autonomia>R.aut.hi))return false;
+    if(R.vel.on&&(e.velReal===null||e.velReal===undefined||e.velReal<R.vel.lo||e.velReal>R.vel.hi))return false;
+    if(FEAT.has('nutt')&&!(e.frenos&&/nutt/i.test(e.frenos)))return false;
+    if(FEAT.has('zoom')&&!(e.frenos&&/zoom/i.test(e.frenos)))return false;
+    if(FEAT.has('hidr')&&!(e.frenos&&/hidr/i.test(e.frenos)))return false;
+    if(FEAT.has('r10')&&!(e.rueda!=null&&e.rueda>=10&&e.rueda<11))return false;
+    if(FEAT.has('r11')&&!(e.rueda!=null&&e.rueda>=11&&e.rueda<12))return false;
+    if(FEAT.has('ipx5')&&ipxLevel(e.ipx)<5)return false;
+    if(FEAT.has('ipx6')&&ipxLevel(e.ipx)<6)return false;
+    if(FEAT.has('doble')&&!hasDoubleSusp(e.susp))return false;
+    if(fPot.value){const[a,b]=fPot.value.split('-').map(Number);if(e.potMax===null||e.potMax===undefined||e.potMax<a||e.potMax>=b)return false;}
+    return true;});
+  const num=(v,d)=> (v===null||v===undefined)?d:v;
+  if(fOrden.value==='precio-asc')list.sort((a,b)=>num(bestOffer(a).p,1e12)-num(bestOffer(b).p,1e12));
+  if(fOrden.value==='precio-desc')list.sort((a,b)=>num(bestOffer(b).p,-1)-num(bestOffer(a).p,-1));
+  if(fOrden.value==='autonomia-desc')list.sort((a,b)=>num(b.autonomia,-1)-num(a.autonomia,-1));
+  if(fOrden.value==='potencia-desc')list.sort((a,b)=>num(b.potMax,-1)-num(a.potMax,-1));
+  if(fOrden.value==='velreal-desc')list.sort((a,b)=>num(b.velReal,-1)-num(a.velReal,-1));
+  count.textContent=`Mostrando ${list.length} de ${ENRICHED.length} fichas${fFicha.checked?' con precio':''} · ${DGT_LIST.length} modelos en el listado oficial DGT`;
+  grid.innerHTML=list.map(cardHTML).join('')||'<p>Sin resultados. Prueba con otra búsqueda.</p>';
 }
 [q,fMarca,fPot,fOrden,fFicha].forEach(el=>el.addEventListener('input',applyFilters));
-document.getElementById('chips').addEventListener('click',ev=>{
+$('chips').addEventListener('click',ev=>{
   const b=ev.target.closest('[data-feat]');if(!b)return;
   const f=b.getAttribute('data-feat');
-  if(FEAT.has(f)){FEAT.delete(f);b.classList.remove('on');}else{FEAT.add(f);b.classList.add('on');}
+  if(FEAT.has(f)){FEAT.delete(f);b.classList.remove('on');b.setAttribute('aria-pressed','false');}
+  else{FEAT.add(f);b.classList.add('on');b.setAttribute('aria-pressed','true');}
   applyFilters();
 });
 
 grid.addEventListener('click',ev=>{
-const c=ev.target.closest('[data-cmp]');
-if(c){toggleCmp(c.getAttribute('data-cmp'));return;}
-const b=ev.target.closest('.detail');if(!b)return;
-const e=ENRICHED.find(x=>x.id===b.dataset.id);if(!e)return;
-const mph=e.img?`<img class="modal-photo" loading="lazy" src="${e.img}" alt="${e.marca} ${e.modelo}" onerror="this.remove()">`:'';
-modal.innerHTML=`<h2>${e.marca} · ${e.modelo}</h2>
-<p><span class="cert">Certificado VMP: ${e.cert}</span></p>${mph}
+  const c=ev.target.closest('[data-cmp]');
+  if(c){toggleCmp(c.getAttribute('data-cmp'));return;}
+  const b=ev.target.closest('.detail');if(!b)return;
+  const e=ENRICHED.find(x=>x.id===b.dataset.id);if(!e)return;
+  const o=bestOffer(e),u=safeUrl(o.u);
+  const mph=imgTag(e.img,`${e.marca} ${e.modelo}`,'modal-photo');
+  modal.innerHTML=`<h2 id="modal-title">${esc(e.marca)} · ${esc(e.modelo)}</h2>
+<p><span class="cert">Certificado VMP: ${esc(e.cert)}</span></p>${mph}
 <div class="kvs">
-<div class="kv"><b>${(()=>{const o=bestOffer(e);return o.p===null?'A consultar':(e.precioEst?'≈':'')+o.p+' €';})()}</b><span>Mejor precio${e.precioEst?' estimado':''}</span></div>
+<div class="kv"><b>${(()=>{const oo=bestOffer(e);return oo.p===null?'A consultar':esc((e.precioEst?'≈':'')+oo.p+' €');})()}</b><span>Mejor precio${e.precioEst?' estimado':''}</span></div>
 <div class="kv"><b>25 km/h</b><span>Velocidad legal DGT</span></div>
-<div class="kv"><b>${fmt(e.velReal,'km/h')}</b><span>Velocidad real hardware</span></div>
-<div class="kv"><b>${e.potNom!=null&&e.potMax!=null?e.potNom+' W / '+e.potMax+' W':fmt(e.potMax!=null?e.potMax:e.potNom,'W')}</b><span>Potencia nominal / máx</span></div>
-<div class="kv"><b>${[e.batWh!=null?e.batWh+' Wh':null,e.batAh!=null?e.batAh+' Ah':null,e.volt!=null?e.volt+' V':null].filter(Boolean).join(' · ')||'—'}</b><span>Batería</span></div>
-<div class="kv"><b>${fmt(e.autonomia,'km')}</b><span>Autonomía máx</span></div>
-<div class="kv"><b>${fmt(e.cargaH,'h')}</b><span>Tiempo de carga</span></div>
-<div class="kv"><b>${fmt(e.peso,'kg')}${e.carga?' (máx '+e.carga+' kg)':''}</b><span>Peso / carga</span></div>
-<div class="kv"><b>${e.rueda===null||e.rueda===undefined?'—':e.rueda+'"'}</b><span>Ruedas</span></div>
-<div class="kv"><b>${fmt(e.frenos)}</b><span>Frenos</span></div>
-<div class="kv"><b>${fmt(e.susp)}</b><span>Suspensión</span></div>
-<div class="kv"><b>${fmt(e.ipx)}</b><span>Protección</span></div>
+<div class="kv"><b>${esc(fmt(e.velReal,'km/h'))}</b><span>Velocidad real hardware</span></div>
+<div class="kv"><b>${e.potNom!=null&&e.potMax!=null?esc(e.potNom+' W / '+e.potMax+' W'):esc(fmt(e.potMax!=null?e.potMax:e.potNom,'W'))}</b><span>Potencia nominal / máx</span></div>
+<div class="kv"><b>${esc([e.batWh!=null?e.batWh+' Wh':null,e.batAh!=null?e.batAh+' Ah':null,e.volt!=null?e.volt+' V':null].filter(Boolean).join(' · ')||'—')}</b><span>Batería</span></div>
+<div class="kv"><b>${esc(fmt(e.autonomia,'km'))}</b><span>Autonomía máx</span></div>
+<div class="kv"><b>${esc(fmt(e.cargaH,'h'))}</b><span>Tiempo de carga</span></div>
+<div class="kv"><b>${esc(fmt(e.peso,'kg'))}${e.carga?' (máx '+esc(e.carga)+' kg)':''}</b><span>Peso / carga</span></div>
+<div class="kv"><b>${e.rueda===null||e.rueda===undefined?'—':esc(e.rueda)+'"'}</b><span>Ruedas</span></div>
+<div class="kv"><b>${esc(fmt(e.frenos))}</b><span>Frenos</span></div>
+<div class="kv"><b>${esc(fmt(e.susp))}</b><span>Suspensión</span></div>
+<div class="kv"><b>${esc(fmt(e.ipx))}</b><span>Protección</span></div>
 <div class="kv"><b>${offerLinks(e)}</b><span>Dónde comprar · mejor precio primero</span></div></div>
 <p class="small" style="color:#5b6b82">En España los VMP deben circular limitados a 25 km/h; la velocidad real indica la capacidad del hardware (modo sport / deslimitado, solo para uso privado donde la ley lo permita). Todos llevan luces, reflectantes, timbre y nº de bastidor.</p>
-<div class="buybox"><a class="btn-sm buy" target="_blank" rel="noopener" href="${bestOffer(e).u}">🛒 Ver ofertas</a>
-<button class="btn-sm detail" onclick="document.getElementById('modal-bg').classList.remove('open')">Cerrar</button></div>`;
-modalBg.classList.add('open');
+<div class="buybox">${u?`<a class="btn-sm buy" target="_blank" rel="noopener" href="${esc(u)}">${o.p!=null?'🛒 Ver ofertas':'🔎 Ver tienda'}</a>`:'<span class="btn-sm buy disabled" aria-disabled="true">Sin oferta</span>'}
+<button type="button" class="btn-sm detail" data-close="modal-bg">Cerrar</button></div>`;
+  modal.setAttribute('aria-labelledby','modal-title');
+  openOverlay(modalBg);
 });
-modalBg.addEventListener('click',e=>{if(e.target===modalBg)modalBg.classList.remove('open');});
 
 function renderDGT(f=''){
-const rows=DGT_LIST.filter(r=>(r[0]+' '+r[1]+' '+r[2]).toLowerCase().includes(f.toLowerCase())).slice(0,800);
-dgtBody.innerHTML=rows.map(r=>{
-const has=ENRICHED.some(e=>e.marca.toLowerCase()===r[0].toLowerCase().split(' ')[0].toLowerCase()||r[1].toLowerCase().includes(e.modelo.split(' ')[0].toLowerCase()));
-return `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><code>${r[2]}</code></td><td>${FICHAS.has(r[0]+'|'+r[1])?'<span class="pill">ficha</span>':''}</td></tr>`;}).join('');
+  const nf=normKey(f),rows=DGT_LIST.filter(r=>!nf||normKey(r[0]+' '+r[1]+' '+r[2]).includes(nf));
+  dgtBody.innerHTML=rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td><td>${rowHasFicha(r)?'<span class="pill">ficha</span>':''}</td></tr>`).join('')||'<tr><td colspan="4">Sin resultados</td></tr>';
 }
 q2.addEventListener('input',()=>renderDGT(q2.value));
 try{const u=new URLSearchParams(location.search);const qq=u.get('q');if(qq){q.value=qq;}}catch(e){}

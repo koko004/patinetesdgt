@@ -1,0 +1,46 @@
+# PatinetesDGT
+
+Comparador independiente de patinetes eléctricos homologados por la DGT en España.
+Web estática (HTML + CSS + JavaScript, sin build ni dependencias de frontend) con
+datos en `data.js` y utilidades de scraping en `scraper/`.
+
+## Estructura
+
+- `index.html`, `styles.css`, `app.js`: comparador, listado DGT, normativa y FAQ.
+- `data.js`: `ENRICHED` (fichas de modelos con specs/precios) y `DGT_LIST` (listado oficial DGT).
+- `img/`: imágenes optimizadas en WebP de las fichas.
+- `scraper/`: extracción de ofertas, fusión en `data.js` y sincronización del listado DGT.
+  Ver `scraper/README.md`.
+- `robots.txt`, `sitemap.xml`: SEO.
+
+## Desarrollo local
+
+No requiere instalación para la web: sirve la carpeta con cualquier servidor estático.
+
+```bash
+python3 -m http.server 8000
+# abrir http://localhost:8000
+```
+
+El despliegue se hace automáticamente en Vercel al hacer push a la rama `main`.
+
+## Scraper
+
+```bash
+cd scraper
+pip install -r requirements.txt
+python3 scrape.py              # scrapea todas las tiendas de shops.json
+python3 merge.py --dry-run     # revisa emparejamientos
+python3 merge.py               # aplica ofertas y precios en data.js
+python3 dgt_update.py          # compara listado DGT (sin escribir)
+```
+
+Requiere Chrome/Chromium (por defecto `/opt/google/chrome/chrome`; se puede
+sobrescribir con `CHROME_PATH`). Ver detalles y flujo de actualización en
+`scraper/README.md`.
+
+## Datos y fechas
+
+- Listado DGT: 08/11/2026 (399 modelos).
+- Precios orientativos de tiendas españolas; cada ficha indica si el precio es
+  estimado o procede de una oferta observada.

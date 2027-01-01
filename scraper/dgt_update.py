@@ -78,6 +78,10 @@ def main():
     prune = "--prune" in sys.argv
     live = parse(fetch())
     print(f"DGT oficial: {len(live)} modelos, {len({r[0] for r in live})} marcas")
+    if len(live) < 50:
+        print("ERROR: la respuesta de la DGT no parece contener el listado de VMP "
+              f"(solo {len(live)} filas). Se aborta sin modificar data.js.")
+        sys.exit(2)
 
     src = (ROOT / "data.js").read_text(encoding="utf-8")
     md = re.search(r"DGT_LIST\s*=\s*(\[.*?\]);", src, re.S)
@@ -100,21 +104,24 @@ def main():
         print("\nListado ya actualizado.")
 
     fichas, fm = load_fichas(src)
-    livecerts = {}
+    livecerts = set()
     for r in live:
-        livecerts[ncert(r[2])] = r[2]
-    for r in live:
-        for c in r[2].split(","):
-            livecerts.setdefault(ncert(c), r[2])
+        for c in str(r[2]).split(","):
+            if c.strip():
+                livecerts.add(ncert(c))
     huerfanas = []
     renorm = 0
     for f in fichas:
-        canon = livecerts.get(ncert(f["cert"]))
-        if canon is None:
+        # una ficha puede tener varios certificados separados por comas
+        parts = [c.strip() for c in str(f["cert"]).split(",") if c.strip()]
+        vigentes = [ncert(c) for c in parts if ncert(c) in livecerts]
+        if not vigentes:
             huerfanas.append(f)
-        elif canon != f["cert"]:
-            f["cert"] = canon
-            renorm += 1
+        else:
+            canon = ", ".join(vigentes)
+            if canon != f["cert"]:
+                f["cert"] = canon
+                renorm += 1
     if renorm:
         print(f"\n{renorm} fichas con certificado reformateado")
     if huerfanas:
