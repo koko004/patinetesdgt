@@ -17,18 +17,18 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
 
 ## Resultado
 
-- **164 fichas completas** de 28 marcas en el comparador.
-- **399 modelos** se mantienen en el listado DGT; los 177 modelos sin ficha
+- **209 fichas completas** de 26 marcas en el comparador.
+- **399 modelos** se mantienen en el listado DGT; los 185 modelos sin ficha
   completa siguen apareciendo en la tabla oficial sin etiqueta `ficha`.
-- **106 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
+- **157 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
   - Se retiraron 32 imágenes repetidas, genéricas o sin uso.
   - Se corrigieron fotos cruzadas entre marcas (Ecoxtrem/Hiley/Kamikaze/
     Masscity/iScooter, ICe/NIU, Joyor/Urban Glide, Ninebot, ZWHEEL, etc.).
   - Se sustituyeron imágenes incorrectas (logo de Xiaomi en la 5 Max, banner
     de INMOTION Climber) por fotos del producto.
-- **61 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
+- **124 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
   enlaces por tienda).
-- **89 fichas** no tienen oferta observada en la última pasada de scraping;
+- **85 fichas** no tienen oferta observada en la última pasada de scraping;
   mantienen precio orientativo y enlace oficial/búsqueda directa.
 
 ## Datos corregidos/extraídos de fuentes oficiales o verificables
@@ -98,6 +98,52 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
   051802E (B1166, ZT3 Pro II/ZT3 sin datos públicos todavía).
 - Nota: la marca **Ninebot** es una fila distinta en la DGT y mantiene 5
   modelos pendientes (F2 E, F2 Plus E y F2 Pro E con sus versiones revisadas).
+
+## Actualización 2027-01-01: Cecotec y ZWHEEL
+
+### Cecotec
+
+- **28 fichas** que cubren **28 de las 35 filas DGT** de Cecotec.
+- Se han añadido 26 fichas nuevas (A1000, A1003, A1014, A1015, A1016, A1017,
+  A1018, A1019, A1048, A1052, A1053, A1054, A1056, A1062, A1099, A1100,
+  A1102, A1127, A1128, A1129, A1130, A1131, A1137, A1138, A1169, A1181) y
+  actualizado A1002 y A1101.
+- Fuentes: las 44 fichas vigentes de `cecotec.es` y sus manuales oficiales en
+  PDF (tabla de especificaciones y tiempos de carga). En los casos de
+  contradicción entre la tabla de la web y la descripción/manual se priorizó
+  la descripción/manual (p. ej. D20 250/500 W, D30 650 W máx., X45 750 W máx.,
+  GS65 1000 W máx. / 750 W nominales, pesos M.O.M. y tiempos de carga).
+- Ofertas: precio vigente de `cecotec.es` en las 28 fichas (se mantiene aunque
+  el modelo figure como agotado en la tienda oficial).
+- **Pendiente Cecotec (7):** A1001, A1023 (Z - Versiones City y Mountain),
+  A1049 (7108 / Bongo Serie X45 Sport Connected), A1050 (Z POWER), A1055
+  (Y45 no Connected), A1063 (7113) y A1064 (7114), modelos descatalogados sin
+  ficha oficial vigente ni especificaciones verificables completas.
+
+### ZWHEEL
+
+- **26 fichas** que cubren **26 de 26 filas DGT** de ZWHEEL.
+- Se han añadido 19 fichas nuevas y actualizado las 7 existentes con datos y
+  fotografías oficiales: ZRino 600 (A1020, A1030, A1031, A1070, A1231), ZRino
+  Duo (A1021, A1029), ZFox (A1026, A1027), ZLion X (A1028), ZLion X Max
+  (A1051), ZFox Max (A1068, A1072), ZLion Pro (A1084), S1/S2/S4 (A1119, A1120,
+  A1121), ZCougar (A1038, A1039), ZCougar Duo (A1040), ZCougar GT (A1240),
+  ZWolf (A1199, A1200), ZWolf Duo (A1201) y ZLion Nitro (A1225, A1226).
+- Equivalencias verificadas: ZLion Nitro = ZLion Duo+ (certificado A1226 en
+  ficha de MediaMarkt), ZCougar GT = ZCougar GT1 Lite (A1240), y S1/S2/S4 =
+  Mascooter by ZWheel. Especificaciones de las gamas actuales tomadas de
+  `es.zwheel.com`, manual oficial del GT1 Lite y distribuidor Zamelux; para
+  los modelos DGT anteriores se usaron fichas de tiendas oficiales/distribuidores
+  verificadas.
+- 16 imágenes nuevas de producto (16/26 fichas comparten foto de familia);
+  se retiraron las 5 fotos antiguas `f091/f095/f096/f098/f099.webp`.
+- Ofertas verificadas con stock: Monorim Spain, Imoveblue, Patinete Store,
+  Zwheel Shop, Scooterp y Mascooter. En Zwheel Shop se usa el precio con IVA
+  visible (la metaetiqueta de producto sin IVA no se usa).
+- Nota GT1 Lite: ficha oficial y distribuidor indican 52 V / 25 Ah (1300 Wh) e
+  IPX5 (manual), frente a una tabla del manual que conserva 48 V / 960 Wh;
+  se documenta la discrepancia y se prioriza la ficha comercial vigente.
+- **Pendiente ZWHEEL:** ninguno.
 
 ## Pendiente
 
