@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Fusiona specs_xiaomi.json en data.js (solo rellena nulos).
+"""Fusiona specs_xiaomi.json en data.js (datos oficiales de mi.com).
+
+Sobrescribe los campos extraidos del texto oficial (no solo los nulos) para
+corregir valores antiguos o aproximados. Tambien completa volt/velReal.
 
 Uso: python3 specs_merge.py --dry-run | --apply
 """
@@ -25,54 +28,129 @@ MAP = {
     "scooter-elite": ["xiaomi-xiaomi-electric-scooter-elite-es-b1092"],
 }
 
-# duplicados exactos (mismo cert, nombre con sufijo ES): se eliminan
-DROPS = ["xiaomi-xiaomi-electric-scooter-4-pro-2nd-gen-es-b1030",
-         "xiaomi-xiaomi-electric-scooter-4-lite-2nd-gen-es-b1036"]
+# ficheros webp ya optimizados en img/
+IMAGES = {
+    "scooter-4": "img/xiaomi-scooter-4.webp",
+    "scooter-4-ultra": "img/xiaomi-scooter-4-ultra.webp",
+    "scooter-5": "img/xiaomi-scooter-5.webp",
+    "scooter-5-max": "img/xiaomi-scooter-5-max.webp",
+    "scooter-5-plus": "img/xiaomi-scooter-5-plus.webp",
+    "scooter-6-lite": "img/xiaomi-scooter-6-lite.webp",
+    "scooter-6": "img/xiaomi-scooter-6.webp",
+    "scooter-6-pro": "img/xiaomi-scooter-6-pro.webp",
+    "scooter-6-max": "img/xiaomi-scooter-6-max.webp",
+    "scooter-elite": "img/xiaomi-scooter-elite.webp",
+}
+
+# si el texto solo da Wh (sin Ah), tension nominal conocida del modelo
+VOLT_IF_NO_AH = {"scooter-4-lite-2nd": 36}
+STD_VOLTS = [24, 36, 48, 52, 60, 72]
 
 
 def num(s):
     s = re.sub(r"\s+", "", s)
     if "." in s and "," in s:
         s = s.replace(".", "")
+    elif re.fullmatch(r"\d{1,3}(?:\.\d{3})+", s):
+        s = s.replace(".", "")
     return float(s.replace(",", "."))
 
 
+def snap_volt(wh, ah):
+    if not wh or not ah:
+        return None
+    ratio = wh / ah
+    return min(STD_VOLTS, key=lambda v: abs(v - ratio))
+
+
 def parse(text):
-    g = lambda pat: re.search(pat, text, re.S)
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+
+    def after(pat):
+        rgx = re.compile(pat, re.I)
+        for i, l in enumerate(lines[:-1]):
+            if rgx.search(l):
+                return lines[i + 1].strip()
+        return None
+
+    def first_num(s):
+        m = re.search(r"\d+(?:[.,]\d+)?", s or "")
+        return num(m.group(0)) if m else None
+
     f = {}
-    m = g(r"Potencia nominal(?: del motor)?\s*([\d.,]+)\s*W")
-    if m: f["potNom"] = int(num(m.group(1)))
-    m = g(r"Potencia m[áa]x\.?(?: del motor)?\s*\n?\s*([\d.,]+)\s*W")
-    if m: f["potMax"] = int(num(m.group(1)))
-    m = g(r"(?:Autonom[íi]a m[áa]x|Autonom[íi]a del patinete|Autonom[íi]a|Duraci[óo]n de la bater[íi]a)\.?\s*\n?\s*(?:Aprox\.?\s*)?([\d.,]+)\s*km")
-    if m: f["autonomia"] = num(m.group(1))
-    m = g(r"Peso del producto\s*\n?\s*(?:Aprox\.?\s*)?([\d.,]+)\s*kg")
-    if m: f["peso"] = num(m.group(1))
-    m = g(r"Carga m[áa]x\.?\s*\n?\s*([\d.,]+)\s*kg")
-    if m: f["carga"] = int(num(m.group(1)))
-    m = g(r'(?:Neum[áa]tico|Ruedas?)[^\n]*?(\d+(?:[.,]\d+)?)\s*"')
-    if m: f["rueda"] = num(m.group(1))
-    m = g(r"Frenado\s*\n(.+?)(?:\n|$)")
-    if m: f["frenos"] = m.group(1).strip()[:120]
-    m = g(r"Absorci[óo]n de impactos\s*\n(.+?)(?:\n|$)")
-    if m: f["susp"] = m.group(1).strip()[:120]
-    m = g(r"Clasificaci[óo]n IP\s*\n?\s*(IPX?\d+)")
-    if m: f["ipx"] = m.group(1).strip()
-    m = g(r"Tiempo de carga\s*\n?\s*Aprox\.?\s*([\d.,]+)\s*horas?")
-    if m: f["cargaH"] = num(m.group(1))
-    m = g(r"Capacidad nominal\s*\n?\s*([\d.,\s]+)\s*mAh\s*\/\s*([\d.,\s]+)\s*Wh")
-    if m:
-        mah = num(m.group(1))
-        f["batAh"] = round(mah / 1000, 2) if mah >= 100 else mah
-        f["batWh"] = num(m.group(2))
-    else:
-        m = g(r"Capacidad nominal\s*\n?\s*([\d.,\s]+)\s*Ah\s*\/\s*([\d.,\s]+)\s*Wh")
+    v = after(r"^Potencia nominal(?: del motor)?$")
+    if v:
+        n = first_num(v)
+        if n and 100 <= n <= 5000:
+            f["potNom"] = int(n)
+    v = after(r"^Potencia m[áa]x\.?(?: del motor)?$")
+    if v:
+        n = first_num(v)
+        if n and 100 <= n <= 12000:
+            f["potMax"] = int(n)
+    v = after(r"^(?:Autonomía m[áa]x\.?|Autonomía del patinete|Autonomía general|Autonomía|Duración de la bater[íi]a)$")
+    if v:
+        n = first_num(v)
+        if n and 5 <= n <= 200:
+            f["autonomia"] = n
+    v = after(r"^Peso del producto$")
+    if v:
+        n = first_num(v)
+        if n and 5 <= n <= 80:
+            f["peso"] = n
+    v = after(r"^Carga m[áa]x\.?$")
+    if v:
+        n = first_num(v)
+        if n and 50 <= n <= 200:
+            f["carga"] = int(n)
+    v = after(r"^Ruedas$") or after(r"^Neum[áa]ticos$")
+    if v:
+        m = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:\"|”|pulgadas)", v)
         if m:
-            f["batAh"] = num(m.group(1)); f["batWh"] = num(m.group(2))
-        else:
-            m = g(r"Energ[íi]a de la bater[íi]a\s*\n?\s*([\d.,\s]+)\s*Wh\s*\(\s*([\d.,\s]+)\s*Ah\s*\)")
-            if m:
-                f["batWh"] = num(m.group(1)); f["batAh"] = num(m.group(2))
+            f["rueda"] = num(m.group(1))
+    v = after(r"^(?:Frenado|Frenos)$")
+    if v and len(v) > 2:
+        f["frenos"] = v[:120]
+    v = after(r"^(?:Absorción de impactos|Suspensión)$")
+    f["susp"] = v[:120] if v and len(v) > 2 else "Sin suspensión"
+    v = after(r"^(?:Clasificación IP|Grado de protecci[óo]n IP)$")
+    if not v:
+        m = re.search(r"\b(IPX?\d{1,2})\b", text)
+        v = m.group(1) if m else None
+    m = re.search(r"\b(IPX?\d{1,2})\b", v or "")
+    if m:
+        f["ipx"] = m.group(1)
+    v = after(r"^Tiempo de carga$")
+    if v:
+        m = re.search(r"([\d.,]+)\s*(?:horas?|h)\b", v, re.I)
+        if m:
+            f["cargaH"] = num(m.group(1))
+
+    # bateria: busca la linea con Wh y/o Ah/mAh
+    for l in lines:
+        if not re.search(r"(?:Wh|mAh|Ah)\b", l, re.I):
+            continue
+        if len(l) > 80:
+            continue
+        mwh = re.search(r"([\d.,\s]+?)\s*Wh\b", l, re.I)
+        mah = re.search(r"([\d.,\s]+?)\s*mAh\b", l, re.I)
+        mah_only = re.search(r"([\d.,\s]+?)\s*Ah\b", l, re.I)
+        if mwh:
+            f["batWh"] = num(mwh.group(1))
+        if mah:
+            f["batAh"] = round(num(mah.group(1)) / 1000, 2)
+        elif mah_only and not mah:
+            f["batAh"] = num(mah_only.group(1))
+        if "batWh" in f or "batAh" in f:
+            break
+
+    if "batWh" in f and "batAh" in f and f["batAh"]:
+        f["volt"] = snap_volt(f["batWh"], f["batAh"])
+    if "batAh" not in f and "batWh" in f:
+        volt_guess = VOLT_IF_NO_AH.get("", 36)
+        f["batAh"] = round(f["batWh"] / volt_guess, 2)
+        f["volt"] = volt_guess
+    f["velReal"] = 25
     return f
 
 
@@ -86,29 +164,32 @@ def main():
     fichas = json.loads("[" + body_q + "]")
     by_id = {f["id"]: f for f in fichas}
 
-    parsed = {k: parse(v["text"]) for k, v in specs.items()}
-    print("== specs extraidas ==")
-    for k, f in parsed.items():
-        print(f"  {k}: " + ", ".join(f"{kk}={vv}" for kk, vv in f.items()))
-
-    changed, filled = 0, 0
+    changed, filled, skipped = 0, 0, 0
     for key, ids in MAP.items():
-        img = f"img/xiaomi-{key}.jpg"
+        parsed = parse(specs[key]["text"])
+        if "batWh" in parsed and "batAh" not in parsed:
+            # volt conocido para derivar Ah
+            if key in VOLT_IF_NO_AH and "batWh" in parsed:
+                parsed["batAh"] = round(parsed["batWh"] / VOLT_IF_NO_AH[key], 2)
+                parsed["volt"] = VOLT_IF_NO_AH[key]
+        print(f"  {key}: " + ", ".join(f"{k}={v}" for k, v in parsed.items()))
         for fid in ids:
             f = by_id.get(fid)
             if not f:
-                print(f"  !! sin ficha {fid}");
+                skipped += 1
+                print(f"  !! sin ficha {fid}")
                 continue
-            for kk, vv in parsed[key].items():
-                if f.get(kk) is None:
-                    f[kk] = vv; filled += 1
-            if not f.get("img"):
-                f["img"] = img
+            for k, v in parsed.items():
+                if f.get(k) != v:
+                    f[k] = v
+                    filled += 1
+            img = IMAGES.get(key)
+            if img and (ROOT / img).exists():
+                if f.get("img") != img:
+                    f["img"] = img
+                    filled += 1
             changed += 1
-    before = len(fichas)
-    fichas = [f for f in fichas if f["id"] not in DROPS]
-    print(f"fichas: {before} -> {len(fichas)} (drops {before - len(fichas)}), "
-          f"tocadas {changed}, campos rellenados {filled}")
+    print(f"tocadas {changed}, cambios {filled}, sin ficha {skipped}")
     if apply:
         block = ",\n".join(json.dumps(f, ensure_ascii=False) for f in fichas)
         span = m.span(1)

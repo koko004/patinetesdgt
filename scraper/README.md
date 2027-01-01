@@ -75,8 +75,10 @@ certificados separados por comas; se conservan los que sigan vigentes.
 0 4 1 * * cd /ruta/a/patinetesdgt/scraper && python3 scrape.py && python3 merge.py >> cron.log 2>&1
 ```
 
-Tras el merge: `git add -A && git commit -m "Precios actualizados" && git push`
-y Vercel redespliega solo.
+Tras el merge: `node ../scripts/validate.mjs` (debe pasar), `git add -A && git commit -m "Precios actualizados" && git push`
+y Vercel redespliega solo. El comparador solo debe contener fichas
+completas; si el validador falla por una ficha incompleta, retírala de
+`ENRICHED` (seguirá en `DGT_LIST`) y borra las imágenes que queden sin uso.
 
 ## Anti-bots
 
