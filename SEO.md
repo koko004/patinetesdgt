@@ -7,11 +7,11 @@
   `patinetesdgt.com`, `patinetesdgt.es` y `www.patinetesdgt.es`. El apex
   `patinetesdgt.com` ya redirige con 308 de Vercel a `www.patinetesdgt.com`.
 - **Cloudflare:** la zona `.es` está proxificada por Cloudflare delante del
-  origen y actualmente devuelve 200 (no aplica la redirección de Vercel). Crear
-  una Redirect Rule 301 en Cloudflare para `patinetesdgt.es` y
-  `www.patinetesdgt.es` hacia `https://www.patinetesdgt.com/${path}` (o cambiar
-  el DNS a Vercel si se quiere que gestione el dominio). Mientras tanto, todas
-  las páginas `.es` ya llevan canonical a `.com`.
+  origen. Hay dos Reglas de redireccionamiento 301 activas (patrón comodín,
+  conservando la cadena de consulta) que envían `https://patinetesdgt.es/*` y
+  `https://www.patinetesdgt.es/*` a `https://www.patinetesdgt.com/${1}`.
+  Comprobado el 02/01/2027: ambos dominios `.es` devuelven 301 a `.com`
+  manteniendo ruta y parámetros.
 - `robots.txt` y `sitemap.xml` solo contienen el dominio canónico.
 - En Google Search Console: mantener las dos propiedades historicas como
   «Dominio»/«Prefijo», pero dejar solo `https://www.patinetesdgt.com/` como

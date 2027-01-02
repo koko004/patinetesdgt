@@ -67,8 +67,8 @@ el catálogo en `/catalogo/`, `guias/`, `sobre-nosotros/`, `sitemap.xml`,
 antiguas `/modelos/...` y `/marcas/...`) con URLs canónicas en
 `https://www.patinetesdgt.com`. Ejecútalo después de actualizar precios o datos
 antes de hacer commit. `vercel.json` incluye redirecciones 301 al dominio
-canónico `www.patinetesdgt.com`; si el dominio `.es` está detrás de Cloudflare,
-configura allí una Redirect Rule 301 (ver `SEO.md`).
+canónico `www.patinetesdgt.com`. El dominio `.es` redirige con 301 a `.com`
+mediante dos Reglas de redireccionamiento en Cloudflare (ver `SEO.md`).
 
 ## Vigilancia DGT
 
