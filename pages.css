@@ -1,0 +1,60 @@
+/* Estilos de las páginas estáticas SEO (modelos, marcas, guías) */
+.topbar .logo{color:#fff;text-decoration:none}
+.topbar .logo:hover{text-decoration:none}
+.page-wrap{padding-top:16px;padding-bottom:36px}
+.breadcrumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin:4px 0 16px}
+.breadcrumbs a{color:var(--acc);text-decoration:none;font-weight:700}
+.breadcrumbs a:hover{text-decoration:underline}
+.breadcrumbs .sep{opacity:.55}
+.page-hero{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:16px;box-shadow:0 8px 24px rgba(16,40,90,.05)}
+.page-hero h1{margin:4px 0 10px;font-size:34px;line-height:1.12}
+.page-hero .lead{margin:0}
+.page-section{margin-top:16px}
+.lead{color:#33475f;line-height:1.65;font-size:15px}
+.product-hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:22px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;align-items:start;box-shadow:0 8px 24px rgba(16,40,90,.06)}
+.product-photo{background:#f4f7fb;border-radius:14px;display:flex;align-items:center;justify-content:center;min-height:270px;padding:14px}
+.product-photo img{width:100%;max-height:430px;object-fit:contain;border-radius:10px;display:block}
+.product-summary h1{margin:2px 0 8px;font-size:33px;line-height:1.12}
+.h1-sub{display:inline-block;font-size:.52em;color:var(--muted);font-weight:700;vertical-align:middle;margin-left:4px}
+.product-summary .brand{font-size:13px;text-decoration:none;display:inline-block;margin-bottom:2px}
+.cert-line{margin:0 0 12px}
+.price-box{background:#f4f7fb;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.price-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:800}
+.big-price{font-size:31px;font-weight:800;color:#0b1220;line-height:1.1}
+.price-box .btn-sm{flex:none;display:inline-block;padding:10px 16px;min-width:150px}
+.offers-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.offers-table{width:100%;border-collapse:collapse;font-size:14px}
+.offers-table th,.offers-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.offers-table th{position:static;background:#f4f7fb;color:#33475f;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.offers-table tr:last-child td{border-bottom:0}
+.offers-table tr.best-offer{background:#f0f6ff}
+.offers-table .btn-sm.small-buy{display:inline-block;flex:none;padding:7px 12px;white-space:nowrap;font-size:13px;min-width:0}
+.faq-list{display:grid;gap:8px}
+.faq-list details{background:#f4f7fb;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.faq-list summary{font-weight:800;cursor:pointer;color:#16233a}
+.faq-list p{margin:8px 0 0;line-height:1.55;color:#33475f;font-size:14px}
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.brand-card{background:#f4f7fb;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.brand-card h2{margin:0;font-size:18px;line-height:1.25}
+.brand-card h2 a{color:#0b1220;text-decoration:none}
+.brand-card h2 a:hover{color:var(--acc);text-decoration:underline}
+.brand-card p{margin:0;color:#33475f;font-size:13px;line-height:1.5;flex:1}
+.brand-card .btn-sm{flex:none;display:inline-block;padding:9px 12px}
+.model-card .photo a{position:absolute;inset:0;display:block}
+.model-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:0}
+.page-wrap .card-actions .btn-sm{flex:none;width:100%;display:block}
+.page-wrap .buybox .btn-sm{flex:none;display:inline-block;padding:9px 14px}
+.page-wrap .btn-sm.detail{display:inline-block;flex:none;padding:9px 14px}
+.page-wrap .table-wrap.full{max-height:none}
+.page-wrap .dgt-list h2{margin-top:0}
+.page-wrap .dgt-list p{line-height:1.65}
+.page-wrap .dgt-list ol,.page-wrap .dgt-list ul{line-height:1.7}
+.page-wrap .dgt-list a{color:var(--acc)}
+.guide-page .page-hero{margin-bottom:16px}
+@media(max-width:860px){
+  .product-hero{grid-template-columns:1fr;padding:14px}
+  .product-summary h1,.page-hero h1{font-size:26px}
+  .big-price{font-size:26px}
+  .page-hero{padding:16px}
+  .offers-table th:nth-child(3),.offers-table td:nth-child(3){display:none}
+}

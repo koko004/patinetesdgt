@@ -1,0 +1,42 @@
+# SEO de PatinetesDGT
+
+## Dominio canónico y Search Console
+
+- Dominio canónico: `https://www.patinetesdgt.com/`.
+- `vercel.json` redirige con 301 a `www.patinetesdgt.com` desde:
+  `patinetesdgt.com`, `patinetesdgt.es` y `www.patinetesdgt.es`.
+- `robots.txt` y `sitemap.xml` solo contienen el dominio canónico.
+- En Google Search Console: mantener las dos propiedades historicas como
+  «Dominio»/«Prefijo», pero dejar solo `https://www.patinetesdgt.com/` como
+  propiedad principal y enviar `https://www.patinetesdgt.com/sitemap.xml`.
+  En la propiedad `.es` revisar que las URLs empiecen a redirigir y no reenviar
+  su sitemap antiguo. Repetir el alta del sitemap en Bing Webmaster Tools.
+- Datos de partida (GSC 02/01/2027): `.com` tenia 9 clics y 2.074 impresiones;
+  `.es` tenia 5 clics y 272 impresiones. La consolidacion en `.com` concentra
+  las senales de ambos dominios.
+
+## Paginas generadas
+
+`node scripts/build_pages.mjs` genera y actualiza:
+
+- `modelos/<id>/index.html`: 254 fichas con Product/Offer, BreadcrumbList y FAQPage.
+- `marcas/<marca>/index.html`: 77 marcas con listado DGT y fichas enlazadas.
+- `/modelos/`, `/marcas/` y `/guias/`: hubs de enlazado interno.
+- `/guias/patinetes-homologados-dgt-2027/`,
+  `/guias/como-saber-si-mi-patinete-esta-homologado/` y
+  `/guias/mejores-patinetes-dgt/`.
+- `/sobre-nosotros/`: metodologia y fuentes (E-E-A-T).
+- `sitemap.xml` (339 URLs canonicas) y `robots.txt`.
+
+El comparador de la portada enlaza ahora a cada ficha de modelo, página de marca
+y ficha completa desde el modal; el listado DGT enlaza las filas con ficha.
+El workflow `dgt-watch.yml` regenera estas páginas cuando cambia `data.js`.
+
+## Rutina tras actualizar precios
+
+1. `node scripts/build_pages.mjs`
+2. `node scripts/validate.mjs`
+3. Revisar que no haya enlaces internos rotos.
+4. Commit y push a `main` (Vercel despliega automaticamente).
+5. En GSC, usar «Inspeccion de URL» si se quiere forzar el rastreo de una ficha
+   nueva o modificada; no es necesario hacerlo para todo el sitemap.

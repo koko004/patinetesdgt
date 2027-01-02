@@ -21,20 +21,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
       - name: Comprobar listado oficial de la DGT
         run: >-
           python3 scraper/dgt_watch.py --once --apply
           --out scraper/dgt_snapshots
           --state scraper/dgt_watch_state.json
+      - name: Regenerar páginas SEO si cambia el listado
+        run: |
+          if ! git diff --quiet -- data.js; then
+            node scripts/build_pages.mjs
+          fi
       - name: Publicar cambios si el listado ha cambiado
         run: |
-          if git diff --quiet -- data.js && [ -z "$(git status --porcelain -- data.js scraper/dgt_snapshots)" ]; then
+          if git diff --quiet -- data.js && [ -z "$(git status --porcelain -- data.js modelos marcas guias sobre-nosotros sitemap.xml robots.txt scraper/dgt_snapshots)" ]; then
             echo "Sin cambios en el listado oficial DGT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.js
+          git add data.js modelos marcas guias sobre-nosotros sitemap.xml robots.txt
           if [ -d scraper/dgt_snapshots ]; then git add scraper/dgt_snapshots; fi
           git commit -m "Actualiza listado oficial VMP de la DGT"
           git push

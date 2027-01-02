@@ -13,7 +13,7 @@ jobs:
         with:
           node-version: '20'
       - name: Check JS syntax
-        run: node --check app.js && node --check data.js
+        run: node --check app.js && node --check data.js && node --check scripts/build_pages.mjs
       - name: Validate data
         run: node scripts/validate.mjs
       - uses: actions/setup-python@v5

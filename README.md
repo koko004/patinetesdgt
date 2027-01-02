@@ -52,6 +52,21 @@ sobrescribir con `CHROME_PATH`). Ver detalles y flujo de actualización en
 node scripts/validate.mjs
 ```
 
+## SEO y páginas estáticas
+
+Las fichas de modelo, marcas, guías y el sitemap se generan a partir de `data.js`:
+
+```bash
+node scripts/build_pages.mjs
+```
+
+Esto crea `modelos/<id>/index.html`, `marcas/<marca>/index.html`, `guias/`,
+`sobre-nosotros/`, `sitemap.xml` y `robots.txt` con URLs canónicas en
+`https://www.patinetesdgt.com`. Ejecútalo después de actualizar precios o datos
+antes de hacer commit. `vercel.json` redirige con 301 los demás dominios
+(`patinetesdgt.es`, `www.patinetesdgt.es` y `patinetesdgt.com`) al dominio
+canónico `www.patinetesdgt.com`.
+
 ## Vigilancia DGT
 
 `scraper/dgt_watch.py` comprueba la web oficial de certificados VMP, registra

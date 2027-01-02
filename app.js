@@ -8,6 +8,9 @@ const ESC_MAP={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>ESC_MAP[c]);
 const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const normKey=s=>norm(s).replace(/[^a-z0-9]+/g,' ').trim();
+const slugify=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const modelHref=id=>`/modelos/${encodeURIComponent(id)}/`;
+const brandHref=m=>`/marcas/${slugify(m)}/`;
 const safeUrl=u=>{
   if(typeof u!=='string'||!u.trim())return '';
   const s=u.trim();
@@ -44,13 +47,16 @@ const imgTag=(src,alt,cls,zoom)=>{
 };
 
 const marcas=[...new Set(ENRICHED.map(e=>e.marca))].sort((a,b)=>a.localeCompare(b,'es'));
-const enrichedBM=new Set(ENRICHED.map(e=>normKey(e.marca)+'|'+normKey(e.modelo)));
-const enrichedCerts=new Set();
-ENRICHED.forEach(e=>String(e.cert||'').split(',').forEach(c=>{const k=normKey(c);if(k)enrichedCerts.add(k);}));
-const rowHasFicha=r=>{
+const enrichedBM=new Map();
+const enrichedCerts=new Map();
+ENRICHED.forEach(e=>{
+  enrichedBM.set(normKey(e.marca)+'|'+normKey(e.modelo),e.id);
+  String(e.cert||'').split(',').forEach(c=>{const k=normKey(c);if(k&&!enrichedCerts.has(k))enrichedCerts.set(k,e.id);});
+});
+const rowModelId=r=>{
   const certs=String(r[2]||'').split(',').map(normKey).filter(Boolean);
-  if(certs.some(c=>enrichedCerts.has(c)))return true;
-  return enrichedBM.has(normKey(r[0])+'|'+normKey(r[1]));
+  for(const c of certs){if(enrichedCerts.has(c))return enrichedCerts.get(c);}
+  return enrichedBM.get(normKey(r[0])+'|'+normKey(r[1]))||null;
 };
 
 const FEAT=new Set();
@@ -224,8 +230,8 @@ function cardHTML(e){
   const buy=u
     ?`<a class="btn-sm buy" target="_blank" rel="noopener" href="${esc(u)}">${o.p!=null?'🛒 Comprar':'🔎 Ver tienda'}</a>`
     :'<span class="btn-sm buy disabled" aria-disabled="true">Sin oferta</span>';
-  return `<div class="card"><div class="photo"><span>🛴</span>${ph}<button type="button" class="cmp-toggle${inCmp?' on':''}" data-cmp="${esc(e.id)}" aria-pressed="${inCmp?'true':'false'}" aria-label="${inCmp?'Quitar de la comparativa':'Añadir a la comparativa'}" title="Añadir a la comparativa">${inCmp?'✓':'＋'}</button></div><div class="card-top"><div class="brand">${esc(e.marca)}</div>
-<h3>${esc(e.modelo)}</h3><span class="cert">Cert. VMP ${esc(e.cert)}</span></div>
+  return `<div class="card"><div class="photo"><span>🛴</span>${ph}<button type="button" class="cmp-toggle${inCmp?' on':''}" data-cmp="${esc(e.id)}" aria-pressed="${inCmp?'true':'false'}" aria-label="${inCmp?'Quitar de la comparativa':'Añadir a la comparativa'}" title="Añadir a la comparativa">${inCmp?'✓':'＋'}</button></div><div class="card-top"><a class="brand" href="${esc(brandHref(e.marca))}">${esc(e.marca)}</a>
+<h3><a href="${esc(modelHref(e.id))}">${esc(e.modelo)}</a></h3><span class="cert">Cert. VMP ${esc(e.cert)}</span></div>
 <div class="specs"><div class="spec">${priceB(e)}<span>Precio ${e.precioEst?'estimado':'aprox.'}</span></div>
 <div class="spec"><b>${esc(fmt(e.autonomia,'km'))}</b><span>Autonomía</span></div>
 <div class="spec"><b>${e.potMax!=null?esc(fmt(e.potMax,'W')):esc(fmt(e.potNom,'W'))}</b><span>${e.potMax!=null?`Potencia máx${e.potNom?' ('+esc(e.potNom)+' nom)':''}`:'Potencia nominal'}</span></div>
@@ -297,6 +303,7 @@ grid.addEventListener('click',ev=>{
 <div class="kv"><b>${offerLinks(e)}</b><span>Dónde comprar · mejor precio primero</span></div></div>
 <p class="small" style="color:#5b6b82">En España los VMP deben circular limitados a 25 km/h; la velocidad real indica la capacidad del hardware (modo sport / deslimitado, solo para uso privado donde la ley lo permita). Todos llevan luces, reflectantes, timbre y nº de bastidor.</p>
 <div class="buybox">${u?`<a class="btn-sm buy" target="_blank" rel="noopener" href="${esc(u)}">${o.p!=null?'🛒 Ver ofertas':'🔎 Ver tienda'}</a>`:'<span class="btn-sm buy disabled" aria-disabled="true">Sin oferta</span>'}
+<a class="btn-sm detail" href="${esc(modelHref(e.id))}">Ficha completa</a>
 <button type="button" class="btn-sm detail" data-close="modal-bg">Cerrar</button></div>`;
   modal.setAttribute('aria-labelledby','modal-title');
   openOverlay(modalBg);
@@ -304,7 +311,7 @@ grid.addEventListener('click',ev=>{
 
 function renderDGT(f=''){
   const nf=normKey(f),rows=DGT_LIST.filter(r=>!nf||normKey(r[0]+' '+r[1]+' '+r[2]).includes(nf));
-  dgtBody.innerHTML=rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td><td>${rowHasFicha(r)?'<span class="pill">ficha</span>':''}</td></tr>`).join('')||'<tr><td colspan="4">Sin resultados</td></tr>';
+  dgtBody.innerHTML=rows.map(r=>{const id=rowModelId(r);return `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td><td>${id?`<a class="pill" href="${esc(modelHref(id))}">ficha</a>`:''}</td></tr>`;}).join('')||'<tr><td colspan="4">Sin resultados</td></tr>';
 }
 q2.addEventListener('input',()=>renderDGT(q2.value));
 try{const u=new URLSearchParams(location.search);const qq=u.get('q');if(qq){q.value=qq;}}catch(e){}
