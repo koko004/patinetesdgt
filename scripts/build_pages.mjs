@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
  * Genera las páginas estáticas SEO de PatinetesDGT a partir de data.js:
- *   /modelos/<id>/          fichas de modelos
- *   /marcas/<marca>/        páginas de marca (con fichas + listado DGT)
- *   /modelos/ y /marcas/    índices
+ *   /<marca>/<modelo>/      fichas de modelos
+ *   /<marca>/               páginas de marca (con fichas + listado DGT)
+ *   /catalogo/              índice de marcas y modelos
  *   /guias/... y /sobre-nosotros/
- *   sitemap.xml y robots.txt
+ *   sitemap.xml, robots.txt y redirects 301 en vercel.json
  *
  * Uso: node scripts/build_pages.mjs
  * Tras cambiar data.js o los precios, vuelve a ejecutarlo antes de hacer commit.
@@ -37,10 +37,20 @@ const priceTxt = (n, est = false) => (n === null || n === undefined || n === '')
   : `${est ? '≈ ' : ''}${numFmt(Number(n))} €`;
 const fmt = (v, u) => (v === null || v === undefined || v === '') ? '—' : (u ? `${v} ${u}` : String(v));
 const jsonLd = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
-const modelPath = id => `/modelos/${encodeURIComponent(id)}/`;
-const modelUrl = id => `${SITE}${modelPath(id)}`;
-const brandPath = name => `/marcas/${slugify(name)}/`;
+const brandPath = name => `/${slugify(name)}/`;
 const brandUrl = name => `${SITE}${brandPath(name)}`;
+function modelSlug(e) {
+  const b = slugify(e.marca);
+  return e.id.startsWith(b + '-') ? e.id.slice(b.length + 1) : e.id;
+}
+const modelPath = e => `${brandPath(e.marca)}${modelSlug(e)}/`;
+const modelUrl = e => `${SITE}${modelPath(e)}`;
+const enrichedById = new Map(ENRICHED.map(e => [e.id, e]));
+function modelPathById(id) {
+  const e = enrichedById.get(id);
+  if (!e) throw new Error(`Modelo no encontrado: ${id}`);
+  return modelPath(e);
+}
 const absImg = img => `${SITE}/${String(img || '').replace(/^\/+/, '')}`;
 
 const BRAND_DISPLAY = {
@@ -145,8 +155,8 @@ ${jsonLdBlocks.map(jsonLd).join('\n')}
     <a class="logo" href="/" aria-label="PatinetesDGT - comparador de patinetes homologados DGT"><img src="/patinetesdgt-logo.png" alt="PatinetesDGT - comparador de patinetes homologados DGT"></a>
     <nav>
       <a href="/#comparador">Comparador</a>
-      <a href="/modelos/">Modelos</a>
-      <a href="/marcas/">Marcas</a>
+      <a href="/catalogo/#modelos">Modelos</a>
+      <a href="/catalogo/#marcas">Marcas</a>
       <a href="/guias/">Guías</a>
       <a href="/#listado">Listado DGT</a>
       <a href="/#normativa">Normativa</a>
@@ -159,8 +169,8 @@ ${body}
   <div class="wrap foot">
     <div><img class="foot-logo" src="/patinetesdgt-logo.png" alt="PatinetesDGT"> <b>PatinetesDGT</b> · comparador independiente de patinetes eléctricos homologados por la DGT en España. Datos DGT 08/11/2026 y precios revisados el ${timeTag()}.</div>
     <div class="links">
-      <a href="/modelos/">Modelos</a>
-      <a href="/marcas/">Marcas</a>
+      <a href="/catalogo/#modelos">Modelos</a>
+      <a href="/catalogo/#marcas">Marcas</a>
       <a href="/guias/">Guías</a>
       <a href="/sobre-nosotros/">Sobre nosotros</a>
       <a href="/legal.html#aviso">Aviso legal</a>
@@ -234,28 +244,26 @@ function relatedModels(e, limit = 6) {
 function modelCard(e, heading = 'h3') {
   const brand = prettyBrand(e.marca);
   return `<article class="card model-card">
-  <div class="photo"><a href="${modelPath(e.id)}" aria-label="${esc(brand)} ${esc(e.modelo)}"><img loading="lazy" decoding="async" src="${imgPath(e.img)}" alt="${esc(brand)} ${esc(e.modelo)}"></a></div>
-  <div class="card-top"><a class="brand" href="${brandPath(e.marca)}">${esc(brand)}</a><${heading}><a href="${modelPath(e.id)}">${esc(e.modelo)}</a></${heading}><span class="cert">Cert. VMP ${esc(e.cert)}</span></div>
+  <div class="photo"><a href="${modelPath(e)}" aria-label="${esc(brand)} ${esc(e.modelo)}"><img loading="lazy" decoding="async" src="${imgPath(e.img)}" alt="${esc(brand)} ${esc(e.modelo)}"></a></div>
+  <div class="card-top"><a class="brand" href="${brandPath(e.marca)}">${esc(brand)}</a><${heading}><a href="${modelPath(e)}">${esc(e.modelo)}</a></${heading}><span class="cert">Cert. VMP ${esc(e.cert)}</span></div>
   <div class="specs">
     <div class="spec"><b>${esc(priceTxt(e.precio, e.precioEst))}</b><span>${e.precioEst ? 'Precio estimado' : 'Mejor precio'}</span></div>
     <div class="spec"><b>${esc(fmt(e.autonomia, 'km'))}</b><span>Autonomía</span></div>
     <div class="spec"><b>${esc(fmt(e.potMax ?? e.potNom, 'W'))}</b><span>Potencia máx.</span></div>
     <div class="spec"><b>${esc(fmt(e.batWh, 'Wh'))}</b><span>Batería</span></div>
   </div>
-  <div class="card-actions"><a class="btn-sm buy" href="${modelPath(e.id)}">Ver ficha y precios</a></div>
+  <div class="card-actions"><a class="btn-sm buy" href="${modelPath(e)}">Ver ficha y precios</a></div>
 </article>`;
 }
 
 function modelPage(e) {
   const brand = prettyBrand(e.marca);
   const name = `${brand} ${e.modelo}`;
-  const pathUrl = modelPath(e.id);
-  const canonical = modelUrl(e.id);
+  const canonical = modelUrl(e);
   const priceTxtShort = priceTxt(e.precio, e.precioEst);
   const desc = `${name} homologado por la DGT con certificado VMP ${e.cert}. Precio ${priceTxtShort}, autonomía ${fmt(e.autonomia, 'km')}, potencia ${fmt(e.potNom, 'W')}/${fmt(e.potMax, 'W')} y ficha técnica completa.`;
   const crumb = breadcrumbs([
     { name: 'Inicio', url: `${SITE}/` },
-    { name: 'Marcas', url: `${SITE}/marcas/` },
     { name: brand, url: brandUrl(e.marca) },
     { name: e.modelo, url: canonical }
   ]);
@@ -350,13 +358,12 @@ function brandPage(b) {
   const desc = `Listado de patinetes ${name} homologados por la DGT: ${dgtCount} modelos oficiales${modelCount ? `, ${modelCount} fichas con precio actualizado, autonomía y características` : ''}.${priceRange}`;
   const crumb = breadcrumbs([
     { name: 'Inicio', url: `${SITE}/` },
-    { name: 'Marcas', url: `${SITE}/marcas/` },
     { name, url: canonical }
   ]);
   const cards = b.models.slice().sort((a, c) => (a.precio || 9e9) - (c.precio || 9e9)).map(e => modelCard(e)).join('');
   const dgtRows = b.dgt.slice().sort((a, c) => a[1].localeCompare(c[1], 'es')).map(r => {
     const id = idForDgtRow(r);
-    return `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td><td>${id ? `<a class="pill" href="${modelPath(id)}">ficha</a>` : ''}</td></tr>`;
+    return `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td><td>${id ? `<a class="pill" href="${modelPathById(id)}">ficha</a>` : ''}</td></tr>`;
   }).join('');
   const descText = `En el listado oficial de la DGT hay ${dgtCount} ${dgtCount === 1 ? 'modelo' : 'modelos'} de ${name} con certificado VMP.${modelCount ? ` De ellos, ${modelCount} ${modelCount === 1 ? 'tiene ficha completa' : 'tienen ficha completa'} con especificaciones y referencia de precio en este comparador.` : ''}${priceRange} Recuerda comprobar siempre el número de certificado de la placa del patinete antes de comprar.`;
   const listLd = modelCount ? {
@@ -365,7 +372,7 @@ function brandPage(b) {
     mainEntity: {
       '@type': 'ItemList', numberOfItems: modelCount,
       itemListElement: b.models.slice(0, 50).map((e, i) => ({
-        '@type': 'ListItem', position: i + 1, name: `${name} ${e.modelo}`, url: modelUrl(e.id)
+        '@type': 'ListItem', position: i + 1, name: `${name} ${e.modelo}`, url: modelUrl(e)
       }))
     }
   } : null;
@@ -383,45 +390,53 @@ ${cards ? `<section class="dgt-list page-section"><h2>Patinetes ${esc(name)} con
   <div class="table-wrap"><table><thead><tr><th>Marca</th><th>Modelo</th><th>Certificado VMP</th><th></th></tr></thead><tbody>${dgtRows}</tbody></table></div>
   <p class="small muted">Listado oficial DGT actualizado a 08/11/2026. Las fichas enlazadas amplían especificaciones y precios.</p>
 </section>
-<p><a class="btn-sm detail" href="/marcas/">← Ver todas las marcas</a> <a class="btn-sm detail" href="/modelos/">Todos los modelos</a></p>
+<p><a class="btn-sm detail" href="/catalogo/#marcas">← Ver todas las marcas</a> <a class="btn-sm detail" href="/catalogo/#modelos">Todos los modelos</a></p>
 </main>`;
   return pageShell({ title: `Patinetes ${name} homologados DGT: modelos, precios y certificados`, description: desc.slice(0, 160), canonical, body, jsonLdBlocks: lds });
 }
 
-function modelsIndexPage() {
-  const canonical = `${SITE}/modelos/`;
-  const crumb = breadcrumbs([{ name: 'Inicio', url: `${SITE}/` }, { name: 'Modelos', url: canonical }]);
+function catalogPage() {
+  const canonical = `${SITE}/catalogo/`;
+  const crumb = breadcrumbs([{ name: 'Inicio', url: `${SITE}/` }, { name: 'Catálogo', url: canonical }]);
+  const sortedModels = ENRICHED.slice().sort((a, b) => (prettyBrand(a.marca) + ' ' + a.modelo).localeCompare(prettyBrand(b.marca) + ' ' + b.modelo, 'es'));
+  const brandCards = brands.map(b => `<article class="brand-card"><h2><a href="${brandPath(b.display)}">${esc(b.display)}</a></h2><p><b>${b.dgt.length}</b> ${b.dgt.length === 1 ? 'modelo' : 'modelos'} en el listado DGT${b.models.length ? ` · <b>${b.models.length}</b> ${b.models.length === 1 ? 'ficha con precio' : 'fichas con precio'}` : ''}</p><a class="btn-sm detail" href="${brandPath(b.display)}">Ver ${esc(b.display)}</a></article>`).join('');
   const body = `<main class="wrap page-wrap">
 ${crumb.html}
-<header class="page-hero"><p class="kicker">Comparador DGT</p><h1>Todos los patinetes homologados DGT con ficha completa</h1><p class="lead">Índice de los ${ENRICHED.length} patinetes eléctricos con ficha técnica verificada, certificado VMP y precio orientativo actualizado. Pulsa en cualquier modelo para ver autonomía, potencia, batería y tiendas.</p></header>
-<section class="dgt-list page-section"><div class="grid model-grid">${ENRICHED.slice().sort((a, b) => (prettyBrand(a.marca) + ' ' + a.modelo).localeCompare(prettyBrand(b.marca) + ' ' + b.modelo, 'es')).map(e => modelCard(e)).join('')}</div></section>
+<header class="page-hero"><p class="kicker">Catálogo DGT</p><h1>Catálogo de patinetes homologados por la DGT</h1><p class="lead">Explora por marca o modelo las ${brands.length} marcas presentes en el listado oficial de certificados VMP y las ${ENRICHED.length} fichas con precio, autonomía, potencia y tiendas.</p></header>
+<section id="marcas" class="dgt-list page-section">
+  <h2>Marcas de patinetes homologados por la DGT (${brands.length})</h2>
+  <div class="brand-grid">${brandCards}</div>
+</section>
+<section id="modelos" class="dgt-list page-section">
+  <h2>Todos los patinetes homologados con ficha completa (${ENRICHED.length})</h2>
+  <div class="grid model-grid">${sortedModels.map(e => modelCard(e)).join('')}</div>
+</section>
 </main>`;
   const ld = {
-    '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Modelos de patinetes homologados DGT',
-    url: canonical, description: `Índice de ${ENRICHED.length} modelos de patinetes eléctricos homologados por la DGT con ficha técnica y precio.`,
-    mainEntity: { '@type': 'ItemList', numberOfItems: ENRICHED.length, itemListElement: ENRICHED.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: `${prettyBrand(e.marca)} ${e.modelo}`, url: modelUrl(e.id) })) }
+    '@context': 'https://schema.org', '@type': 'CollectionPage',
+    name: 'Catálogo de patinetes homologados DGT por marca y modelo',
+    url: canonical,
+    description: `Catálogo de ${brands.length} marcas y ${ENRICHED.length} modelos de patinetes eléctricos homologados por la DGT con ficha técnica y precio.`,
+    hasPart: [
+      {
+        '@type': 'ItemList', name: 'Marcas de patinetes homologados DGT', numberOfItems: brands.length,
+        itemListElement: brands.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.display, url: brandUrl(b.display) }))
+      },
+      {
+        '@type': 'ItemList', name: 'Modelos de patinetes homologados DGT', numberOfItems: ENRICHED.length,
+        itemListElement: sortedModels.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: `${prettyBrand(e.marca)} ${e.modelo}`, url: modelUrl(e) }))
+      }
+    ]
   };
-  return pageShell({ title: `Modelos de patinetes homologados DGT (${ENRICHED.length} fichas) | PatinetesDGT`, description: `Listado completo de ${ENRICHED.length} patinetes homologados DGT con ficha técnica, autonomía, potencia y precio actualizado.`, canonical, body, jsonLdBlocks: [crumb.json, ld] });
-}
-
-function brandsIndexPage() {
-  const canonical = `${SITE}/marcas/`;
-  const crumb = breadcrumbs([{ name: 'Inicio', url: `${SITE}/` }, { name: 'Marcas', url: canonical }]);
-  const cards = brands.map(b => `<article class="brand-card"><h2><a href="${brandPath(b.display)}">${esc(b.display)}</a></h2><p><b>${b.dgt.length}</b> ${b.dgt.length === 1 ? 'modelo' : 'modelos'} en el listado DGT${b.models.length ? ` · <b>${b.models.length}</b> ${b.models.length === 1 ? 'ficha con precio' : 'fichas con precio'}` : ''}</p><a class="btn-sm detail" href="${brandPath(b.display)}">Ver ${esc(b.display)}</a></article>`).join('');
-  const body = `<main class="wrap page-wrap">
-${crumb.html}
-<header class="page-hero"><p class="kicker">Directorio de marcas</p><h1>Marcas de patinetes homologados por la DGT</h1><p class="lead">Las ${brands.length} marcas presentes en el listado oficial de certificados VMP, con sus modelos, certificados y fichas disponibles en el comparador.</p></header>
-<section class="dgt-list page-section"><div class="brand-grid">${cards}</div></section>
-</main>`;
-  const ld = {
-    '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Marcas de patinetes homologados DGT', url: canonical,
-    mainEntity: { '@type': 'ItemList', numberOfItems: brands.length, itemListElement: brands.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.display, url: brandUrl(b.display) })) }
-  };
-  return pageShell({ title: `Marcas de patinetes homologados DGT (${brands.length}) | PatinetesDGT`, description: `Directorio de ${brands.length} marcas de patinetes eléctricos homologados por la DGT con modelos, certificados VMP y precios actualizados.`, canonical, body, jsonLdBlocks: [crumb.json, ld] });
+  return pageShell({
+    title: `Catálogo de patinetes homologados DGT por marca y modelo | PatinetesDGT`,
+    description: `Explora por marca y modelo las ${brands.length} marcas y ${ENRICHED.length} fichas de patinetes eléctricos homologados DGT con precio, autonomía y potencia.`,
+    canonical, body, jsonLdBlocks: [crumb.json, ld]
+  });
 }
 
 function miniModelTable(list, title) {
-  return `<section class="dgt-list page-section"><h2>${esc(title)}</h2><div class="table-wrap full"><table><thead><tr><th>Modelo</th><th>Precio</th><th>Autonomía</th><th>Potencia máx.</th></tr></thead><tbody>${list.map(e => `<tr><td><a href="${modelPath(e.id)}"><b>${esc(prettyBrand(e.marca))} ${esc(e.modelo)}</b></a></td><td>${esc(priceTxt(e.precio, e.precioEst))}</td><td>${esc(fmt(e.autonomia, 'km'))}</td><td>${esc(fmt(e.potMax, 'W'))}</td></tr>`).join('')}</tbody></table></div></section>`;
+  return `<section class="dgt-list page-section"><h2>${esc(title)}</h2><div class="table-wrap full"><table><thead><tr><th>Modelo</th><th>Precio</th><th>Autonomía</th><th>Potencia máx.</th></tr></thead><tbody>${list.map(e => `<tr><td><a href="${modelPath(e)}"><b>${esc(prettyBrand(e.marca))} ${esc(e.modelo)}</b></a></td><td>${esc(priceTxt(e.precio, e.precioEst))}</td><td>${esc(fmt(e.autonomia, 'km'))}</td><td>${esc(fmt(e.potMax, 'W'))}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
 
 function guides() {
@@ -438,7 +453,7 @@ function guides() {
     h1: 'Patinetes homologados DGT 2027: guía y listado oficial',
     intro: 'Desde el 22 de enero de 2027 solo podrán circular legalmente por vías públicas los patinetes eléctricos incluidos en el listado de Vehículos de Movilidad Personal (VMP) certificados por la DGT. Esta guía explica qué significa estar homologado, cómo se comprueba el certificado y qué marcas y modelos están dentro del listado oficial actualizado a 08/11/2026.',
     body: `<section class="dgt-list page-section"><h2>Qué es un patinete homologado DGT</h2><p>Un patinete eléctrico homologado por la DGT debe cumplir los requisitos de la normativa VMP: velocidad limitada de fábrica a 25 km/h, frenos, luces, reflectantes, timbre, número de bastidor y certificado de circulación con un código VMP del tipo <code>B1234</code> o <code>C1234</code>.</p><p>La DGT publica la relación de <b>marcas, modelos y certificados</b>. Que una marca venda patinetes eléctricos no significa que todos sus modelos estén certificados: hay que comprobar el modelo y la versión exactos, porque a veces una misma familia cambia de certificado según la batería o el motor.</p></section>
-<section class="dgt-list page-section"><h2>Cómo comprobar el certificado VMP</h2><ol><li>Busca la placa o etiqueta del patinete; debe indicar el modelo o código de certificación.</li><li>Comprueba que ese modelo aparece en el listado oficial de la DGT y que el número de certificado coincide.</li><li>Si lo compras online, pide al vendedor una foto de la placa VMP antes de pagar.</li></ol><p>Puedes consultar nuestro <a href="/#listado">listado DGT completo</a>, buscar por marca en <a href="/marcas/">el directorio de marcas</a> o ver las <a href="/modelos/">fichas con precio y especificaciones</a>.</p></section>
+<section class="dgt-list page-section"><h2>Cómo comprobar el certificado VMP</h2><ol><li>Busca la placa o etiqueta del patinete; debe indicar el modelo o código de certificación.</li><li>Comprueba que ese modelo aparece en el listado oficial de la DGT y que el número de certificado coincide.</li><li>Si lo compras online, pide al vendedor una foto de la placa VMP antes de pagar.</li></ol><p>Puedes consultar nuestro <a href="/#listado">listado DGT completo</a>, buscar por marca en <a href="/catalogo/#marcas">el directorio de marcas</a> o ver las <a href="/catalogo/#modelos">fichas con precio y especificaciones</a>.</p></section>
 <section class="dgt-list page-section"><h2>Marcas con más modelos homologados en España</h2><div class="table-wrap full"><table><thead><tr><th>Marca</th><th>Modelos en listado DGT</th><th>Fichas completas</th></tr></thead><tbody>${brandRows.map(b => `<tr><td><a href="${brandPath(b.display)}"><b>${esc(b.display)}</b></a></td><td>${b.dgt.length}</td><td>${b.models.length}</td></tr>`).join('')}</tbody></table></div><p class="small muted">Datos del listado oficial DGT 08/11/2026 y del comparador de PatinetesDGT.</p></section>
 ${miniModelTable(cheapest, 'Patinetes DGT con precio más bajo')}`,
     faqs: [
@@ -454,9 +469,9 @@ ${miniModelTable(cheapest, 'Patinetes DGT con precio más bajo')}`,
     h1: 'Cómo saber si mi patinete está homologado por la DGT',
     intro: 'Para saber si un patinete eléctrico está homologado hay que localizar su certificado VMP y comprobar que el modelo o código exacto aparece en el listado oficial de la DGT. No basta con que la marca o el vendedor digan que es «homologado»: el número de certificado debe coincidir con la placa del vehículo.',
     body: `<section class="dgt-list page-section"><h2>1. Localiza la placa o etiqueta VMP del patinete</h2><p>Busca en el mástil, la base o la parte trasera del patinete la placa de marcaje. Ahí suelen aparecer la marca, el modelo o código de certificación y el número de certificado, normalmente con el formato <code>B1234</code> o <code>C1234</code>.</p></section>
-<section class="dgt-list page-section"><h2>2. Busca ese modelo en el listado oficial DGT</h2><p>El listado de la DGT relaciona marca, modelo y número de certificado VMP. En PatinetesDGT puedes filtrar las <b>399 filas del listado oficial</b> desde el <a href="/#listado">buscador del listado DGT</a> y ver las <a href="/modelos/">fichas ampliadas</a>.</p><p>Si el modelo aparece en la tabla con el mismo certificado que figura en tu placa, está incluido en la lista oficial. Si compras un patinete nuevo, comprueba también que el vendedor envía la versión española/europea certificada.</p></section>
+<section class="dgt-list page-section"><h2>2. Busca ese modelo en el listado oficial DGT</h2><p>El listado de la DGT relaciona marca, modelo y número de certificado VMP. En PatinetesDGT puedes filtrar las <b>399 filas del listado oficial</b> desde el <a href="/#listado">buscador del listado DGT</a> y ver las <a href="/catalogo/#modelos">fichas ampliadas</a>.</p><p>Si el modelo aparece en la tabla con el mismo certificado que figura en tu placa, está incluido en la lista oficial. Si compras un patinete nuevo, comprueba también que el vendedor envía la versión española/europea certificada.</p></section>
 <section class="dgt-list page-section"><h2>3. Qué hacer si no aparece o el certificado no coincide</h2><p>La certificación VMP es por modelo y versión, no por familia comercial. Los patinetes sin certificado vigente tienen un periodo transitorio hasta el 22 de enero de 2027; a partir de esa fecha no podrán circular por vías públicas y tienen restricciones para circular o matricularse según la normativa aplicable.</p><p>Si el vendedor no facilita el modelo exacto o la foto de la placa, es recomendable elegir otro patinete con certificado verificado en el listado oficial.</p></section>
-<section class="dgt-list page-section"><h2>Modelos homologados con ficha verificada</h2><p>Consulta las <a href="/modelos/">${ENRICHED.length} fichas completas</a> o explora por <a href="/marcas/">marca</a>. Cada ficha muestra el certificado VMP, autonomía, potencia, batería y las tiendas con mejor precio.</p></section>`,
+<section class="dgt-list page-section"><h2>Modelos homologados con ficha verificada</h2><p>Consulta las <a href="/catalogo/#modelos">${ENRICHED.length} fichas completas</a> o explora por <a href="/catalogo/#marcas">marca</a>. Cada ficha muestra el certificado VMP, autonomía, potencia, batería y las tiendas con mejor precio.</p></section>`,
     faqs: [
       ['¿Dónde se ve el número de certificado VMP?', 'En la placa de marcaje del patinete y en la documentación del producto. Tiene el formato B1234 o C1234.'],
       ['¿Basta con que la marca esté en el listado DGT?', 'No. El certificado se asigna a cada modelo y versión; debe coincidir la placa del patinete.'],
@@ -472,7 +487,7 @@ ${miniModelTable(cheapest, 'Patinetes DGT con precio más bajo')}`,
     body: `${miniModelTable(cheapest, 'Patinetes homologados DGT con mejores precios')}
 ${miniModelTable(range, 'Mayor autonomía máxima declarada')}
 ${miniModelTable(power, 'Patinetes homologados DGT más potentes')}
-<section class="dgt-list page-section"><h2>Cómo elegir un patinete homologado</h2><ul><li><b>Uso urbano corto:</b> prioriza peso, tamaño plegado y precio. Con 25-40 km de autonomía suele ser suficiente.</li><li><b>Trayectos largos o cuestas:</b> fíjate en batería (Wh), potencia máxima y suspensión; contrasta la autonomía real con el peso del rider.</li><li><b>Legalidad:</b> comprueba que el modelo y versión aparecen en el listado DGT con su certificado VMP y que el vendedor lo acredita.</li></ul><p>Puedes filtrar por precio, autonomía, potencia y características en el <a href="/#comparador">comparador completo</a> o buscar por <a href="/marcas/">marca</a>.</p></section>`,
+<section class="dgt-list page-section"><h2>Cómo elegir un patinete homologado</h2><ul><li><b>Uso urbano corto:</b> prioriza peso, tamaño plegado y precio. Con 25-40 km de autonomía suele ser suficiente.</li><li><b>Trayectos largos o cuestas:</b> fíjate en batería (Wh), potencia máxima y suspensión; contrasta la autonomía real con el peso del rider.</li><li><b>Legalidad:</b> comprueba que el modelo y versión aparecen en el listado DGT con su certificado VMP y que el vendedor lo acredita.</li></ul><p>Puedes filtrar por precio, autonomía, potencia y características en el <a href="/#comparador">comparador completo</a> o buscar por <a href="/catalogo/#marcas">marca</a>.</p></section>`,
     faqs: [
       ['¿Cuál es el patinete homologado más barato?', `En nuestra tabla actualizada el precio más bajo corresponde a ${cheapest[0] ? `${prettyBrand(cheapest[0].marca)} ${cheapest[0].modelo} (${priceTxt(cheapest[0].precio)})` : '—'}. Los precios cambian con frecuencia; consulta la ficha y la tienda enlazada.`],
       ['¿Qué patinete homologado tiene más autonomía?', `Según los datos recopilados, uno de los modelos con mayor autonomía declarada es ${range[0] ? `${prettyBrand(range[0].marca)} ${range[0].modelo} (${fmt(range[0].autonomia, 'km')})` : '—'}. La autonomía real depende de peso, cuestas, temperatura y modo de conducción.`],
@@ -505,7 +520,7 @@ ${crumb.html}
 <header class="page-hero"><p class="kicker">Actualizado ${timeTag()}</p><h1>${esc(g.h1)}</h1><p class="lead">${esc(g.intro)}</p></header>
 ${g.body}
 <section class="dgt-list page-section"><h2>Preguntas frecuentes</h2><div class="faq-list">${g.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>
-<p><a class="btn-sm detail" href="/modelos/">Ver todos los modelos</a> <a class="btn-sm detail" href="/#comparador">Abrir comparador</a></p>
+<p><a class="btn-sm detail" href="/catalogo/#modelos">Ver todos los modelos</a> <a class="btn-sm detail" href="/#comparador">Abrir comparador</a></p>
 </article>
 </main>`;
     pages.push({ path: `guias/${g.slug}/index.html`, html: pageShell({ title: `${g.title} | PatinetesDGT`, description: g.description, canonical, body, jsonLdBlocks: [crumb.json, articleLd, faqLd] }) });
@@ -543,25 +558,63 @@ function cleanDir(name) {
 }
 
 // --- Generar directorios ---
-cleanDir('modelos');
-cleanDir('marcas');
-cleanDir('guias');
-cleanDir('sobre-nosotros');
+const MANIFEST_PATH = path.join(ROOT, 'scripts', 'generated_manifest.json');
+let previousDirs = [];
+try {
+  const prev = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+  if (Array.isArray(prev.dirs)) previousDirs = prev.dirs;
+} catch {}
+const generatedDirs = ['catalogo', 'guias', 'sobre-nosotros', ...brands.map(b => b.key)];
+for (const dir of new Set([...previousDirs, 'modelos', 'marcas'])) {
+  if (!generatedDirs.includes(dir)) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
+}
+for (const dir of generatedDirs) cleanDir(dir);
 
-for (const e of ENRICHED) write(`modelos/${e.id}/index.html`, modelPage(e));
-write('modelos/index.html', modelsIndexPage());
-for (const b of brands) write(`marcas/${b.key}/index.html`, brandPage(b));
-write('marcas/index.html', brandsIndexPage());
+for (const e of ENRICHED) write(`${modelPath(e).slice(1)}index.html`, modelPage(e));
+write('catalogo/index.html', catalogPage());
+for (const b of brands) write(`${b.key}/index.html`, brandPage(b));
 for (const p of [...guides(), aboutPage()]) write(p.path, p.html);
+write('scripts/generated_manifest.json', JSON.stringify({ dirs: [...generatedDirs].sort() }, null, 2) + '\n');
+
+// --- Redirects 301 en Vercel desde la estructura antigua ---
+function updateVercelConfig() {
+  const vercelPath = path.join(ROOT, 'vercel.json');
+  let cfg = {};
+  try { cfg = JSON.parse(fs.readFileSync(vercelPath, 'utf8')); } catch {}
+  const hostRedirects = [
+    { source: '/:path*', has: [{ type: 'host', value: 'patinetesdgt.com' }], destination: 'https://www.patinetesdgt.com/:path*', statusCode: 301 },
+    { source: '/:path*', has: [{ type: 'host', value: 'patinetesdgt.es' }], destination: 'https://www.patinetesdgt.com/:path*', statusCode: 301 },
+    { source: '/:path*', has: [{ type: 'host', value: 'www.patinetesdgt.es' }], destination: 'https://www.patinetesdgt.com/:path*', statusCode: 301 }
+  ];
+  const legacyModelRedirects = ENRICHED.flatMap(e => {
+    const oldPath = `/modelos/${e.id}`;
+    const destination = modelPath(e);
+    return [
+      { source: `${oldPath}/`, destination, statusCode: 301 },
+      { source: oldPath, destination, statusCode: 301 }
+    ];
+  });
+  const legacyBrandRedirects = [
+    { source: '/marcas/:brand/', destination: '/:brand/', statusCode: 301 },
+    { source: '/marcas/:brand', destination: '/:brand/', statusCode: 301 },
+    { source: '/marcas/', destination: '/catalogo/', statusCode: 301 },
+    { source: '/marcas', destination: '/catalogo/', statusCode: 301 },
+    { source: '/modelos/', destination: '/catalogo/', statusCode: 301 },
+    { source: '/modelos', destination: '/catalogo/', statusCode: 301 }
+  ];
+  cfg.redirects = [...hostRedirects, ...legacyModelRedirects, ...legacyBrandRedirects];
+  if (!cfg.headers) cfg.headers = [{ source: '/img/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] }];
+  write('vercel.json', JSON.stringify(cfg, null, 2) + '\n');
+}
+updateVercelConfig();
 
 // --- Sitemap canónico (solo www.patinetesdgt.com) ---
 const urls = [
   { loc: `${SITE}/`, priority: '1.0', full: true },
-  { loc: `${SITE}/modelos/`, priority: '0.8' },
-  { loc: `${SITE}/marcas/`, priority: '0.8' },
+  { loc: `${SITE}/catalogo/`, priority: '0.8' },
   { loc: `${SITE}/guias/`, priority: '0.7' },
   ...brands.map(b => ({ loc: brandUrl(b.display), priority: b.models.length ? '0.7' : '0.6' })),
-  ...ENRICHED.map(e => ({ loc: modelUrl(e.id), priority: '0.8' })),
+  ...ENRICHED.map(e => ({ loc: modelUrl(e), priority: '0.8' })),
   ...guides().filter(g => g.path !== 'guias/index.html').map(g => ({ loc: `${SITE}/${g.path.replace(/index\.html$/, '')}`, priority: '0.7' })),
   { loc: `${SITE}/sobre-nosotros/`, priority: '0.5' }
 ];

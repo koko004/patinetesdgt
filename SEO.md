@@ -22,18 +22,35 @@
   `.es` tenia 5 clics y 272 impresiones. La consolidacion en `.com` concentra
   las senales de ambos dominios.
 
+## Estructura de URLs
+
+Las URLs son marca primero, sin prefijos `/marcas/` ni `/modelos/`:
+
+- Página de marca: `/<marca>/` (por ejemplo `/dualtron/`).
+- Ficha de modelo: `/<marca>/<modelo>/` (por ejemplo
+  `/dualtron/sonic-alien-b1136/`), quitando el nombre de la marca del id del
+  modelo cuando ya lo incluye.
+- Catálogo: `/catalogo/` (directorio de marcas y modelos con anclas
+  `/catalogo/#marcas` y `/catalogo/#modelos`).
+- Las URLs antiguas `/modelos/<id>/` y `/marcas/<marca>/` tienen redirect 301
+  desde `vercel.json` a la nueva URL equivalente; `/modelos/` y `/marcas/`
+  redirigen a `/catalogo/`.
+
 ## Paginas generadas
 
 `node scripts/build_pages.mjs` genera y actualiza:
 
-- `modelos/<id>/index.html`: 254 fichas con Product/Offer, BreadcrumbList y FAQPage.
-- `marcas/<marca>/index.html`: 77 marcas con listado DGT y fichas enlazadas.
-- `/modelos/`, `/marcas/` y `/guias/`: hubs de enlazado interno.
+- `<marca>/<modelo>/index.html`: 254 fichas con Product/Offer,
+  BreadcrumbList y FAQPage.
+- `<marca>/index.html`: 77 marcas con listado DGT y fichas enlazadas.
+- `/catalogo/` y `/guias/`: hubs de enlazado interno.
 - `/guias/patinetes-homologados-dgt-2027/`,
   `/guias/como-saber-si-mi-patinete-esta-homologado/` y
   `/guias/mejores-patinetes-dgt/`.
 - `/sobre-nosotros/`: metodologia y fuentes (E-E-A-T).
-- `sitemap.xml` (339 URLs canonicas) y `robots.txt`.
+- `sitemap.xml` (338 URLs canonicas), `robots.txt`, los redirects de
+  `vercel.json` y `scripts/generated_manifest.json` (listado de directorios
+  generados).
 
 El comparador de la portada enlaza ahora a cada ficha de modelo, página de marca
 y ficha completa desde el modal; el listado DGT enlaza las filas con ficha.

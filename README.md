@@ -60,8 +60,11 @@ Las fichas de modelo, marcas, guías y el sitemap se generan a partir de `data.j
 node scripts/build_pages.mjs
 ```
 
-Esto crea `modelos/<id>/index.html`, `marcas/<marca>/index.html`, `guias/`,
-`sobre-nosotros/`, `sitemap.xml` y `robots.txt` con URLs canónicas en
+Esto crea las fichas de modelo en `/<marca>/<modelo>/index.html` (por ejemplo
+`/dualtron/sonic-alien-b1136/`), las páginas de marca en `/<marca>/index.html`,
+el catálogo en `/catalogo/`, `guias/`, `sobre-nosotros/`, `sitemap.xml`,
+`robots.txt` y actualiza los redirects de `vercel.json` (incluidas las URLs
+antiguas `/modelos/...` y `/marcas/...`) con URLs canónicas en
 `https://www.patinetesdgt.com`. Ejecútalo después de actualizar precios o datos
 antes de hacer commit. `vercel.json` incluye redirecciones 301 al dominio
 canónico `www.patinetesdgt.com`; si el dominio `.es` está detrás de Cloudflare,

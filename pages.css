@@ -56,5 +56,6 @@
   .product-summary h1,.page-hero h1{font-size:26px}
   .big-price{font-size:26px}
   .page-hero{padding:16px}
-  .offers-table th:nth-child(3),.offers-table td:nth-child(3){display:none}
+  .offers-table th,.offers-table td{padding:8px}
+  .offers-table .btn-sm.small-buy{padding:6px 9px;font-size:12px}
 }

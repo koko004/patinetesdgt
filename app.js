@@ -9,8 +9,15 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>ESC_MAP[c]);
 const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const normKey=s=>norm(s).replace(/[^a-z0-9]+/g,' ').trim();
 const slugify=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
-const modelHref=id=>`/modelos/${encodeURIComponent(id)}/`;
-const brandHref=m=>`/marcas/${slugify(m)}/`;
+const enrichedById=new Map(ENRICHED.map(e=>[e.id,e]));
+const modelHref=id=>{
+  const e=enrichedById.get(id);
+  if(!e)return '/catalogo/';
+  const b=slugify(e.marca);
+  const slug=e.id.startsWith(b+'-')?e.id.slice(b.length+1):e.id;
+  return `/${b}/${slug}/`;
+};
+const brandHref=m=>`/${slugify(m)}/`;
 const safeUrl=u=>{
   if(typeof u!=='string'||!u.trim())return '';
   const s=u.trim();

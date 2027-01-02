@@ -36,13 +36,12 @@ jobs:
           fi
       - name: Publicar cambios si el listado ha cambiado
         run: |
-          if git diff --quiet -- data.js && [ -z "$(git status --porcelain -- data.js modelos marcas guias sobre-nosotros sitemap.xml robots.txt scraper/dgt_snapshots)" ]; then
+          if git diff --quiet -- data.js && [ -z "$(git status --porcelain)" ]; then
             echo "Sin cambios en el listado oficial DGT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.js modelos marcas guias sobre-nosotros sitemap.xml robots.txt
-          if [ -d scraper/dgt_snapshots ]; then git add scraper/dgt_snapshots; fi
+          git add -A
           git commit -m "Actualiza listado oficial VMP de la DGT"
           git push

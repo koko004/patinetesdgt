@@ -2,20 +2,2605 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "patinetesdgt.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "patinetesdgt.com"
+        }
+      ],
       "destination": "https://www.patinetesdgt.com/:path*",
       "statusCode": 301
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "patinetesdgt.es" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "patinetesdgt.es"
+        }
+      ],
       "destination": "https://www.patinetesdgt.com/:path*",
       "statusCode": 301
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.patinetesdgt.es" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.patinetesdgt.es"
+        }
+      ],
       "destination": "https://www.patinetesdgt.com/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ausom-k20-b1155/",
+      "destination": "/ausom/k20-b1155/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ausom-k20-b1155",
+      "destination": "/ausom/k20-b1155/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ausom-k30-b1156/",
+      "destination": "/ausom/k30-b1156/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ausom-k30-b1156",
+      "destination": "/ausom/k30-b1156/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-popular-b1037/",
+      "destination": "/dualtron/popular-b1037/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-popular-b1037",
+      "destination": "/dualtron/popular-b1037/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-popular-dual-b1038/",
+      "destination": "/dualtron/popular-dual-b1038/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-popular-dual-b1038",
+      "destination": "/dualtron/popular-dual-b1038/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-togo-plus-b1039/",
+      "destination": "/dualtron/togo-plus-b1039/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-togo-plus-b1039",
+      "destination": "/dualtron/togo-plus-b1039/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-forever-b1057/",
+      "destination": "/dualtron/forever-b1057/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-forever-b1057",
+      "destination": "/dualtron/forever-b1057/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-victor-b1058/",
+      "destination": "/dualtron/victor-b1058/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-victor-b1058",
+      "destination": "/dualtron/victor-b1058/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-victor-limited-b1059/",
+      "destination": "/dualtron/victor-limited-b1059/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-victor-limited-b1059",
+      "destination": "/dualtron/victor-limited-b1059/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-victor-luxury-plus-b1060/",
+      "destination": "/dualtron/victor-luxury-plus-b1060/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-victor-luxury-plus-b1060",
+      "destination": "/dualtron/victor-luxury-plus-b1060/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-togo-limited-b1061/",
+      "destination": "/dualtron/togo-limited-b1061/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-togo-limited-b1061",
+      "destination": "/dualtron/togo-limited-b1061/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-togo-limited-b1062/",
+      "destination": "/dualtron/togo-limited-b1062/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-togo-limited-b1062",
+      "destination": "/dualtron/togo-limited-b1062/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-victor-luxury-b1066/",
+      "destination": "/dualtron/victor-luxury-b1066/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-victor-luxury-b1066",
+      "destination": "/dualtron/victor-luxury-b1066/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-aminia-special-b1094/",
+      "destination": "/dualtron/aminia-special-b1094/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-aminia-special-b1094",
+      "destination": "/dualtron/aminia-special-b1094/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-aminia-special-long-body-b1095/",
+      "destination": "/dualtron/aminia-special-long-body-b1095/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-aminia-special-long-body-b1095",
+      "destination": "/dualtron/aminia-special-long-body-b1095/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-thunder-iii-b1101/",
+      "destination": "/dualtron/thunder-iii-b1101/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-thunder-iii-b1101",
+      "destination": "/dualtron/thunder-iii-b1101/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-forever-limited-b1107/",
+      "destination": "/dualtron/forever-limited-b1107/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-forever-limited-b1107",
+      "destination": "/dualtron/forever-limited-b1107/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-sonic-alien-b1136/",
+      "destination": "/dualtron/sonic-alien-b1136/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/dualtron-sonic-alien-b1136",
+      "destination": "/dualtron/sonic-alien-b1136/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-m41-tank-a1143/",
+      "destination": "/ecoxtrem/m41-tank-a1143/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-m41-tank-a1143",
+      "destination": "/ecoxtrem/m41-tank-a1143/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-boop-a1144/",
+      "destination": "/ecoxtrem/boop-a1144/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-boop-a1144",
+      "destination": "/ecoxtrem/boop-a1144/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-m41-tank-dual-a1182/",
+      "destination": "/ecoxtrem/m41-tank-dual-a1182/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-m41-tank-dual-a1182",
+      "destination": "/ecoxtrem/m41-tank-dual-a1182/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-m41-tank-dual-a1183/",
+      "destination": "/ecoxtrem/m41-tank-dual-a1183/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-m41-tank-dual-a1183",
+      "destination": "/ecoxtrem/m41-tank-dual-a1183/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-xanzer-a1221/",
+      "destination": "/ecoxtrem/xanzer-a1221/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-xanzer-a1221",
+      "destination": "/ecoxtrem/xanzer-a1221/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/iscooter-i9max-b1086/",
+      "destination": "/iscooter/i9max-b1086/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/iscooter-i9max-b1086",
+      "destination": "/iscooter/i9max-b1086/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/iscooter-i9m-c1018/",
+      "destination": "/iscooter/i9m-c1018/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/iscooter-i9m-c1018",
+      "destination": "/iscooter/i9m-c1018/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/joyor-litego-a1089/",
+      "destination": "/joyor/litego-a1089/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/joyor-litego-a1089",
+      "destination": "/joyor/litego-a1089/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/joyor-s-pro-a1113/",
+      "destination": "/joyor/s-pro-a1113/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/joyor-s-pro-a1113",
+      "destination": "/joyor/s-pro-a1113/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/joyor-y10-a1114/",
+      "destination": "/joyor/y10-a1114/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/joyor-y10-a1114",
+      "destination": "/joyor/y10-a1114/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/joyor-t-pro-a1219/",
+      "destination": "/joyor/t-pro-a1219/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/joyor-t-pro-a1219",
+      "destination": "/joyor/t-pro-a1219/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/joyor-t6d-a1227/",
+      "destination": "/joyor/t6d-a1227/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/joyor-t6d-a1227",
+      "destination": "/joyor/t6d-a1227/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/kaabo-mantis-king-gt-a1098/",
+      "destination": "/kaabo/mantis-king-gt-a1098/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/kaabo-mantis-king-gt-a1098",
+      "destination": "/kaabo/mantis-king-gt-a1098/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/kukirin-g2-pro-a1156/",
+      "destination": "/kukirin/g2-pro-a1156/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/kukirin-g2-pro-a1156",
+      "destination": "/kukirin/g2-pro-a1156/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/kukirin-g2-c1011/",
+      "destination": "/kukirin/g2-c1011/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/kukirin-g2-c1011",
+      "destination": "/kukirin/g2-c1011/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/masscity-blade-gt-ii-a1087/",
+      "destination": "/masscity/blade-gt-ii-a1087/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/masscity-blade-gt-ii-a1087",
+      "destination": "/masscity/blade-gt-ii-a1087/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dt-togo-plus-12-a1133/",
+      "destination": "/minimotors/dt-togo-plus-12-a1133/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dt-togo-plus-12-a1133",
+      "destination": "/minimotors/dt-togo-plus-12-a1133/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dt-togo-plus-15-a1134/",
+      "destination": "/minimotors/dt-togo-plus-15-a1134/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dt-togo-plus-15-a1134",
+      "destination": "/minimotors/dt-togo-plus-15-a1134/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-forever-a1191/",
+      "destination": "/minimotors/dualtron-forever-a1191/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-forever-a1191",
+      "destination": "/minimotors/dualtron-forever-a1191/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-forever-a1192/",
+      "destination": "/minimotors/dualtron-forever-a1192/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-forever-a1192",
+      "destination": "/minimotors/dualtron-forever-a1192/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-victor-a1193/",
+      "destination": "/minimotors/dualtron-victor-a1193/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-victor-a1193",
+      "destination": "/minimotors/dualtron-victor-a1193/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-victor-a1194/",
+      "destination": "/minimotors/dualtron-victor-a1194/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-victor-a1194",
+      "destination": "/minimotors/dualtron-victor-a1194/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-victor-limited-a1195/",
+      "destination": "/minimotors/dualtron-victor-limited-a1195/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-victor-limited-a1195",
+      "destination": "/minimotors/dualtron-victor-limited-a1195/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-victor-limited-a1196/",
+      "destination": "/minimotors/dualtron-victor-limited-a1196/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-victor-limited-a1196",
+      "destination": "/minimotors/dualtron-victor-limited-a1196/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-victor-luxury-plus-a1197/",
+      "destination": "/minimotors/dualtron-victor-luxury-plus-a1197/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-victor-luxury-plus-a1197",
+      "destination": "/minimotors/dualtron-victor-luxury-plus-a1197/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-victor-luxury-plus-a1198/",
+      "destination": "/minimotors/dualtron-victor-luxury-plus-a1198/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dualtron-victor-luxury-plus-a1198",
+      "destination": "/minimotors/dualtron-victor-luxury-plus-a1198/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-v25-b1021-b1044/",
+      "destination": "/navee/v25-b1021-b1044/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-v25-b1021-b1044",
+      "destination": "/navee/v25-b1021-b1044/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-v40i-v50i-b1019-b1047/",
+      "destination": "/navee/v40i-v50i-b1019-b1047/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-v40i-v50i-b1019-b1047",
+      "destination": "/navee/v40i-v50i-b1019-b1047/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-n65i-b1020-b1048/",
+      "destination": "/navee/n65i-b1020-b1048/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-n65i-b1020-b1048",
+      "destination": "/navee/n65i-b1020-b1048/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-s40-b1045/",
+      "destination": "/navee/s40-b1045/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-s40-b1045",
+      "destination": "/navee/s40-b1045/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-s60-b1046/",
+      "destination": "/navee/s60-b1046/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-s60-b1046",
+      "destination": "/navee/s60-b1046/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-v40i-b1070/",
+      "destination": "/navee/v40i-b1070/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-v40i-b1070",
+      "destination": "/navee/v40i-b1070/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-v25i-b1071/",
+      "destination": "/navee/v25i-b1071/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-v25i-b1071",
+      "destination": "/navee/v25i-b1071/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-st5-max-b1122/",
+      "destination": "/navee/st5-max-b1122/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-st5-max-b1122",
+      "destination": "/navee/st5-max-b1122/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-st5-pro-b1123/",
+      "destination": "/navee/st5-pro-b1123/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-st5-pro-b1123",
+      "destination": "/navee/st5-pro-b1123/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-g5-b1124/",
+      "destination": "/navee/g5-b1124/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-g5-b1124",
+      "destination": "/navee/g5-b1124/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-g5-pro-b1125/",
+      "destination": "/navee/g5-pro-b1125/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-g5-pro-b1125",
+      "destination": "/navee/g5-pro-b1125/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-g5-max-b1126/",
+      "destination": "/navee/g5-max-b1126/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-g5-max-b1126",
+      "destination": "/navee/g5-max-b1126/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-n65i-ii-b1127/",
+      "destination": "/navee/n65i-ii-b1127/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-n65i-ii-b1127",
+      "destination": "/navee/n65i-ii-b1127/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-ut5-max-b1139/",
+      "destination": "/navee/ut5-max-b1139/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-ut5-max-b1139",
+      "destination": "/navee/ut5-max-b1139/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-gt5-pro-b1140/",
+      "destination": "/navee/gt5-pro-b1140/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-gt5-pro-b1140",
+      "destination": "/navee/gt5-pro-b1140/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-gt5-max-b1141/",
+      "destination": "/navee/gt5-max-b1141/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-gt5-max-b1141",
+      "destination": "/navee/gt5-max-b1141/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-v45i-b1147/",
+      "destination": "/navee/v45i-b1147/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-v45i-b1147",
+      "destination": "/navee/v45i-b1147/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-gt3-c1001/",
+      "destination": "/navee/gt3-c1001/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-gt3-c1001",
+      "destination": "/navee/gt3-c1001/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-gt3-pro-c1002/",
+      "destination": "/navee/gt3-pro-c1002/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-gt3-pro-c1002",
+      "destination": "/navee/gt3-pro-c1002/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-gt3-max-c1003/",
+      "destination": "/navee/gt3-max-c1003/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-gt3-max-c1003",
+      "destination": "/navee/gt3-max-c1003/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-st3-c1004/",
+      "destination": "/navee/st3-c1004/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-st3-c1004",
+      "destination": "/navee/st3-c1004/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-st3-pro-c1005/",
+      "destination": "/navee/st3-pro-c1005/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-st3-pro-c1005",
+      "destination": "/navee/st3-pro-c1005/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-v25-c1006/",
+      "destination": "/navee/v25-c1006/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-v25-c1006",
+      "destination": "/navee/v25-c1006/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-v50i-pro-ii-c1007/",
+      "destination": "/navee/v50i-pro-ii-c1007/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-v50i-pro-ii-c1007",
+      "destination": "/navee/v50i-pro-ii-c1007/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-xt5-max-c1008/",
+      "destination": "/navee/xt5-max-c1008/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-xt5-max-c1008",
+      "destination": "/navee/xt5-max-c1008/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-xt5-pro-c1009/",
+      "destination": "/navee/xt5-pro-c1009/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-xt5-pro-c1009",
+      "destination": "/navee/xt5-pro-c1009/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-xt5-ultra-c1010/",
+      "destination": "/navee/xt5-ultra-c1010/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-xt5-ultra-c1010",
+      "destination": "/navee/xt5-ultra-c1010/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-nt5-max-c1021/",
+      "destination": "/navee/nt5-max-c1021/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/navee-nt5-max-c1021",
+      "destination": "/navee/nt5-max-c1021/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-e2-b1005/",
+      "destination": "/ninebot/e2-b1005/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-e2-b1005",
+      "destination": "/ninebot/e2-b1005/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-e2-plus-b1006/",
+      "destination": "/ninebot/e2-plus-b1006/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-e2-plus-b1006",
+      "destination": "/ninebot/e2-plus-b1006/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-e2-pro-b1016/",
+      "destination": "/ninebot/e2-pro-b1016/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-e2-pro-b1016",
+      "destination": "/ninebot/e2-pro-b1016/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-max-g2-b1007/",
+      "destination": "/ninebot/max-g2-b1007/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-max-g2-b1007",
+      "destination": "/ninebot/max-g2-b1007/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-e2-plus-b1052/",
+      "destination": "/ninebot/e2-plus-b1052/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-e2-plus-b1052",
+      "destination": "/ninebot/e2-plus-b1052/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-e2-b1099/",
+      "destination": "/ninebot/e2-b1099/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-e2-b1099",
+      "destination": "/ninebot/e2-b1099/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi1-pro-b1034/",
+      "destination": "/niu/kqi1-pro-b1034/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi1-pro-b1034",
+      "destination": "/niu/kqi1-pro-b1034/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi2-pro-b1041/",
+      "destination": "/niu/kqi2-pro-b1041/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi2-pro-b1041",
+      "destination": "/niu/kqi2-pro-b1041/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/rovoron-r7-b1137/",
+      "destination": "/rovoron/r7-b1137/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/rovoron-r7-b1137",
+      "destination": "/rovoron/r7-b1137/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/rovoron-r7-pro-b1148/",
+      "destination": "/rovoron/r7-pro-b1148/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/rovoron-r7-pro-b1148",
+      "destination": "/rovoron/r7-pro-b1148/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/rovoron-r5-b1158/",
+      "destination": "/rovoron/r5-b1158/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/rovoron-r5-b1158",
+      "destination": "/rovoron/r5-b1158/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/rovoron-r5-pro-b1159/",
+      "destination": "/rovoron/r5-pro-b1159/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/rovoron-r5-pro-b1159",
+      "destination": "/rovoron/r5-pro-b1159/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-k2-a1022/",
+      "destination": "/smartgyro/k2-a1022/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-k2-a1022",
+      "destination": "/smartgyro/k2-a1022/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-raptor-a1032/",
+      "destination": "/smartgyro/raptor-a1032/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-raptor-a1032",
+      "destination": "/smartgyro/raptor-a1032/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-raptor-a1033/",
+      "destination": "/smartgyro/raptor-a1033/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-raptor-a1033",
+      "destination": "/smartgyro/raptor-a1033/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-raptor-a1034/",
+      "destination": "/smartgyro/raptor-a1034/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-raptor-a1034",
+      "destination": "/smartgyro/raptor-a1034/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-z-one-a1045/",
+      "destination": "/smartgyro/z-one-a1045/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-z-one-a1045",
+      "destination": "/smartgyro/z-one-a1045/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-z-pro-a1046/",
+      "destination": "/smartgyro/z-pro-a1046/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-z-pro-a1046",
+      "destination": "/smartgyro/z-pro-a1046/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-crossover-dual-max-a1057/",
+      "destination": "/smartgyro/crossover-dual-max-a1057/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-crossover-dual-max-a1057",
+      "destination": "/smartgyro/crossover-dual-max-a1057/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-crossover-dual-max-lr-a1058/",
+      "destination": "/smartgyro/crossover-dual-max-lr-a1058/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-crossover-dual-max-lr-a1058",
+      "destination": "/smartgyro/crossover-dual-max-lr-a1058/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-speedway-a1059/",
+      "destination": "/smartgyro/speedway-a1059/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-speedway-a1059",
+      "destination": "/smartgyro/speedway-a1059/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-speedway-pro-a1060/",
+      "destination": "/smartgyro/speedway-pro-a1060/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-speedway-pro-a1060",
+      "destination": "/smartgyro/speedway-pro-a1060/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-k2-pro-a1061/",
+      "destination": "/smartgyro/k2-pro-a1061/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-k2-pro-a1061",
+      "destination": "/smartgyro/k2-pro-a1061/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-k2-pro-xl-a1090/",
+      "destination": "/smartgyro/k2-pro-xl-a1090/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-k2-pro-xl-a1090",
+      "destination": "/smartgyro/k2-pro-xl-a1090/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-ryder-a1105/",
+      "destination": "/smartgyro/ryder-a1105/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-ryder-a1105",
+      "destination": "/smartgyro/ryder-a1105/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-ryder-a1118/",
+      "destination": "/smartgyro/ryder-a1118/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-ryder-a1118",
+      "destination": "/smartgyro/ryder-a1118/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-rockway-pro-evo-a1162/",
+      "destination": "/smartgyro/rockway-pro-evo-a1162/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-rockway-pro-evo-a1162",
+      "destination": "/smartgyro/rockway-pro-evo-a1162/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-rockway-evo-a1163/",
+      "destination": "/smartgyro/rockway-evo-a1163/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-rockway-evo-a1163",
+      "destination": "/smartgyro/rockway-evo-a1163/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-raptor-evo-a1164/",
+      "destination": "/smartgyro/raptor-evo-a1164/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-raptor-evo-a1164",
+      "destination": "/smartgyro/raptor-evo-a1164/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-raptor-evo-a1165/",
+      "destination": "/smartgyro/raptor-evo-a1165/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-raptor-evo-a1165",
+      "destination": "/smartgyro/raptor-evo-a1165/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-raptor-dual-evo-a1166/",
+      "destination": "/smartgyro/raptor-dual-evo-a1166/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-raptor-dual-evo-a1166",
+      "destination": "/smartgyro/raptor-dual-evo-a1166/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-raptor-dual-evo-a1167/",
+      "destination": "/smartgyro/raptor-dual-evo-a1167/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-raptor-dual-evo-a1167",
+      "destination": "/smartgyro/raptor-dual-evo-a1167/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-crossover-dual-max-2-lr-a1175/",
+      "destination": "/smartgyro/crossover-dual-max-2-lr-a1175/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-crossover-dual-max-2-lr-a1175",
+      "destination": "/smartgyro/crossover-dual-max-2-lr-a1175/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-crossover-dual-max-2-a1176/",
+      "destination": "/smartgyro/crossover-dual-max-2-a1176/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-crossover-dual-max-2-a1176",
+      "destination": "/smartgyro/crossover-dual-max-2-a1176/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-rockway-gts-a1189/",
+      "destination": "/smartgyro/rockway-gts-a1189/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-rockway-gts-a1189",
+      "destination": "/smartgyro/rockway-gts-a1189/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-rockway-gt-a1190/",
+      "destination": "/smartgyro/rockway-gt-a1190/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-rockway-gt-a1190",
+      "destination": "/smartgyro/rockway-gt-a1190/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-crossover-dual-xt-a1205/",
+      "destination": "/smartgyro/crossover-dual-xt-a1205/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-crossover-dual-xt-a1205",
+      "destination": "/smartgyro/crossover-dual-xt-a1205/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-k1-a1209/",
+      "destination": "/smartgyro/k1-a1209/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-k1-a1209",
+      "destination": "/smartgyro/k1-a1209/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-k5-pro-a1213/",
+      "destination": "/smartgyro/k5-pro-a1213/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-k5-pro-a1213",
+      "destination": "/smartgyro/k5-pro-a1213/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-k5-pro-a1214/",
+      "destination": "/smartgyro/k5-pro-a1214/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-k5-pro-a1214",
+      "destination": "/smartgyro/k5-pro-a1214/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-rockway-gt-dual-a1215/",
+      "destination": "/smartgyro/rockway-gt-dual-a1215/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-rockway-gt-dual-a1215",
+      "destination": "/smartgyro/rockway-gt-dual-a1215/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/teverun-fighter-mini-b1029/",
+      "destination": "/teverun/fighter-mini-b1029/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/teverun-fighter-mini-b1029",
+      "destination": "/teverun/fighter-mini-b1029/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/teverun-blade-mini-ultra-b1118/",
+      "destination": "/teverun/blade-mini-ultra-b1118/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/teverun-blade-mini-ultra-b1118",
+      "destination": "/teverun/blade-mini-ultra-b1118/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/teverun-space-b1130/",
+      "destination": "/teverun/space-b1130/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/teverun-space-b1130",
+      "destination": "/teverun/space-b1130/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/thetatau-urban-b1149/",
+      "destination": "/thetatau/urban-b1149/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/thetatau-urban-b1149",
+      "destination": "/thetatau/urban-b1149/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/thetatau-wolf-warrior-x-b1150/",
+      "destination": "/thetatau/wolf-warrior-x-b1150/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/thetatau-wolf-warrior-x-b1150",
+      "destination": "/thetatau/wolf-warrior-x-b1150/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/thetatau-mantis-x-b1163/",
+      "destination": "/thetatau/mantis-x-b1163/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/thetatau-mantis-x-b1163",
+      "destination": "/thetatau/mantis-x-b1163/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/urban-glide-ecross-pro-a1116/",
+      "destination": "/urban-glide/ecross-pro-a1116/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/urban-glide-ecross-pro-a1116",
+      "destination": "/urban-glide/ecross-pro-a1116/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/urban-glide-85-evo-a1222/",
+      "destination": "/urban-glide/85-evo-a1222/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/urban-glide-85-evo-a1222",
+      "destination": "/urban-glide/85-evo-a1222/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/urban-glide-100-evo-a1223/",
+      "destination": "/urban-glide/100-evo-a1223/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/urban-glide-100-evo-a1223",
+      "destination": "/urban-glide/100-evo-a1223/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/vankus-dualtron-achilleus-a1174/",
+      "destination": "/vankus/dualtron-achilleus-a1174/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/vankus-dualtron-achilleus-a1174",
+      "destination": "/vankus/dualtron-achilleus-a1174/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/vmax-vx4-a1177/",
+      "destination": "/vmax/vx4-a1177/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/vmax-vx4-a1177",
+      "destination": "/vmax/vx4-a1177/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/vmax-vx2-pro-a1178/",
+      "destination": "/vmax/vx2-pro-a1178/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/vmax-vx2-pro-a1178",
+      "destination": "/vmax/vx2-pro-a1178/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/vmax-vx5-pro-a1179/",
+      "destination": "/vmax/vx5-pro-a1179/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/vmax-vx5-pro-a1179",
+      "destination": "/vmax/vx5-pro-a1179/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/youin-xl-max-lite-a1079/",
+      "destination": "/youin/xl-max-lite-a1079/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/youin-xl-max-lite-a1079",
+      "destination": "/youin/xl-max-lite-a1079/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/youin-xl3-a1082/",
+      "destination": "/youin/xl3-a1082/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/youin-xl3-a1082",
+      "destination": "/youin/xl3-a1082/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-4-pro-2/",
+      "destination": "/xiaomi/4-pro-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-4-pro-2",
+      "destination": "/xiaomi/4-pro-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-4-lite-2/",
+      "destination": "/xiaomi/4-lite-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-4-lite-2",
+      "destination": "/xiaomi/4-lite-2/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/pure-advance-flex/",
+      "destination": "/pure-electric/pure-advance-flex/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/pure-advance-flex",
+      "destination": "/pure-electric/pure-advance-flex/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/inmotion-climber/",
+      "destination": "/inmotion/climber/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/inmotion-climber",
+      "destination": "/inmotion/climber/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-4-eu-b1010-b1031/",
+      "destination": "/xiaomi/xiaomi-electric-scooter-4-eu-b1010-b1031/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-4-eu-b1010-b1031",
+      "destination": "/xiaomi/xiaomi-electric-scooter-4-eu-b1010-b1031/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-4-ultra-eu-b1011-b1033/",
+      "destination": "/xiaomi/xiaomi-electric-scooter-4-ultra-eu-b1011-b1033/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-4-ultra-eu-b1011-b1033",
+      "destination": "/xiaomi/xiaomi-electric-scooter-4-ultra-eu-b1011-b1033/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-5-es-b1079/",
+      "destination": "/xiaomi/xiaomi-electric-scooter-5-es-b1079/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-5-es-b1079",
+      "destination": "/xiaomi/xiaomi-electric-scooter-5-es-b1079/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-5-max-es-b1080/",
+      "destination": "/xiaomi/xiaomi-electric-scooter-5-max-es-b1080/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-5-max-es-b1080",
+      "destination": "/xiaomi/xiaomi-electric-scooter-5-max-es-b1080/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-elite-es-b1092/",
+      "destination": "/xiaomi/xiaomi-electric-scooter-elite-es-b1092/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-elite-es-b1092",
+      "destination": "/xiaomi/xiaomi-electric-scooter-elite-es-b1092/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-5-plus-es-b1117/",
+      "destination": "/xiaomi/xiaomi-electric-scooter-5-plus-es-b1117/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-5-plus-es-b1117",
+      "destination": "/xiaomi/xiaomi-electric-scooter-5-plus-es-b1117/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-6-pro-b1131/",
+      "destination": "/xiaomi/xiaomi-electric-scooter-6-pro-b1131/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-6-pro-b1131",
+      "destination": "/xiaomi/xiaomi-electric-scooter-6-pro-b1131/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-6-gl-b1133/",
+      "destination": "/xiaomi/xiaomi-electric-scooter-6-gl-b1133/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-6-gl-b1133",
+      "destination": "/xiaomi/xiaomi-electric-scooter-6-gl-b1133/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-6-lite-gl-b1134/",
+      "destination": "/xiaomi/xiaomi-electric-scooter-6-lite-gl-b1134/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-6-lite-gl-b1134",
+      "destination": "/xiaomi/xiaomi-electric-scooter-6-lite-gl-b1134/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-6-max-gl-c1014/",
+      "destination": "/xiaomi/xiaomi-electric-scooter-6-max-gl-c1014/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-xiaomi-electric-scooter-6-max-gl-c1014",
+      "destination": "/xiaomi/xiaomi-electric-scooter-6-max-gl-c1014/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-electric-scooter-4-go-b1008-b1013/",
+      "destination": "/xiaomi/electric-scooter-4-go-b1008-b1013/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-electric-scooter-4-go-b1008-b1013",
+      "destination": "/xiaomi/electric-scooter-4-go-b1008-b1013/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-electric-scooter-4-lite-b1009-b1032/",
+      "destination": "/xiaomi/electric-scooter-4-lite-b1009-b1032/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-electric-scooter-4-lite-b1009-b1032",
+      "destination": "/xiaomi/electric-scooter-4-lite-b1009-b1032/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-electric-scooter-4-pro-plus-b1022/",
+      "destination": "/xiaomi/electric-scooter-4-pro-plus-b1022/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-electric-scooter-4-pro-plus-b1022",
+      "destination": "/xiaomi/electric-scooter-4-pro-plus-b1022/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-electric-scooter-4-pro-max-b1025/",
+      "destination": "/xiaomi/electric-scooter-4-pro-max-b1025/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-electric-scooter-4-pro-max-b1025",
+      "destination": "/xiaomi/electric-scooter-4-pro-max-b1025/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-electric-scooter-5-pro-de-b1081/",
+      "destination": "/xiaomi/electric-scooter-5-pro-de-b1081/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-electric-scooter-5-pro-de-b1081",
+      "destination": "/xiaomi/electric-scooter-5-pro-de-b1081/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-electric-scooter-6-ultra-b1132-b1170/",
+      "destination": "/xiaomi/electric-scooter-6-ultra-b1132-b1170/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-electric-scooter-6-ultra-b1132-b1170",
+      "destination": "/xiaomi/electric-scooter-6-ultra-b1132-b1170/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-electric-scooter-6-essential-b1157/",
+      "destination": "/xiaomi/electric-scooter-6-essential-b1157/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/xiaomi-electric-scooter-6-essential-b1157",
+      "destination": "/xiaomi/electric-scooter-6-essential-b1157/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/segway-zt3-pro-e-b1078-b1169/",
+      "destination": "/segway/zt3-pro-e-b1078-b1169/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/segway-zt3-pro-e-b1078-b1169",
+      "destination": "/segway/zt3-pro-e-b1078-b1169/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/segway-gt3-e-b1085/",
+      "destination": "/segway/gt3-e-b1085/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/segway-gt3-e-b1085",
+      "destination": "/segway/gt3-e-b1085/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/segway-max-g3-e-b1093/",
+      "destination": "/segway/max-g3-e-b1093/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/segway-max-g3-e-b1093",
+      "destination": "/segway/max-g3-e-b1093/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/segway-max-g3-pro-e-b1162/",
+      "destination": "/segway/max-g3-pro-e-b1162/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/segway-max-g3-pro-e-b1162",
+      "destination": "/segway/max-g3-pro-e-b1162/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/segway-f3-pro-e-b1098/",
+      "destination": "/segway/f3-pro-e-b1098/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/segway-f3-pro-e-b1098",
+      "destination": "/segway/f3-pro-e-b1098/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/segway-e3-e-b1108/",
+      "destination": "/segway/e3-e-b1108/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/segway-e3-e-b1108",
+      "destination": "/segway/e3-e-b1108/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/segway-e3-pro-e-b1109/",
+      "destination": "/segway/e3-pro-e-b1109/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/segway-e3-pro-e-b1109",
+      "destination": "/segway/e3-pro-e-b1109/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-7304-a1002/",
+      "destination": "/cecotec/7304-a1002/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-7304-a1002",
+      "destination": "/cecotec/7304-a1002/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-a-connected-a1000/",
+      "destination": "/cecotec/bongo-serie-a-connected-a1000/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-a-connected-a1000",
+      "destination": "/cecotec/bongo-serie-a-connected-a1000/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-s-max-unlimited-a1003/",
+      "destination": "/cecotec/bongo-serie-s-max-unlimited-a1003/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-s-max-unlimited-a1003",
+      "destination": "/cecotec/bongo-serie-s-max-unlimited-a1003/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-d20-a1014/",
+      "destination": "/cecotec/bongo-serie-d20-a1014/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-d20-a1014",
+      "destination": "/cecotec/bongo-serie-d20-a1014/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-d30-a1015/",
+      "destination": "/cecotec/bongo-d30-a1015/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-d30-a1015",
+      "destination": "/cecotec/bongo-d30-a1015/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-m30-connected-a1016/",
+      "destination": "/cecotec/bongo-serie-m30-connected-a1016/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-m30-connected-a1016",
+      "destination": "/cecotec/bongo-serie-m30-connected-a1016/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-m20-a1017/",
+      "destination": "/cecotec/bongo-serie-m20-a1017/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-m20-a1017",
+      "destination": "/cecotec/bongo-serie-m20-a1017/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-patinete-electrico-bongo-x65-connected-a1018/",
+      "destination": "/cecotec/patinete-electrico-bongo-x65-connected-a1018/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-patinete-electrico-bongo-x65-connected-a1018",
+      "destination": "/cecotec/patinete-electrico-bongo-x65-connected-a1018/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-patinete-electrico-bongo-x45-connected-a1019/",
+      "destination": "/cecotec/patinete-electrico-bongo-x45-connected-a1019/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-patinete-electrico-bongo-x45-connected-a1019",
+      "destination": "/cecotec/patinete-electrico-bongo-x45-connected-a1019/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-m40-connected-a1048/",
+      "destination": "/cecotec/bongo-m40-connected-a1048/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-m40-connected-a1048",
+      "destination": "/cecotec/bongo-m40-connected-a1048/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-doble-z-75-a1052/",
+      "destination": "/cecotec/bongo-serie-doble-z-75-a1052/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-doble-z-75-a1052",
+      "destination": "/cecotec/bongo-serie-doble-z-75-a1052/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-doble-z-85-a1053/",
+      "destination": "/cecotec/bongo-serie-doble-z-85-a1053/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-doble-z-85-a1053",
+      "destination": "/cecotec/bongo-serie-doble-z-85-a1053/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-d30-xl-a1054/",
+      "destination": "/cecotec/bongo-d30-xl-a1054/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-d30-xl-a1054",
+      "destination": "/cecotec/bongo-d30-xl-a1054/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-y65-a1056/",
+      "destination": "/cecotec/bongo-serie-y65-a1056/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-serie-y65-a1056",
+      "destination": "/cecotec/bongo-serie-y65-a1056/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-troton-a1062/",
+      "destination": "/cecotec/troton-a1062/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-troton-a1062",
+      "destination": "/cecotec/troton-a1062/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-d20-xl-connected-a1099/",
+      "destination": "/cecotec/bongo-d20-xl-connected-a1099/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-d20-xl-connected-a1099",
+      "destination": "/cecotec/bongo-d20-xl-connected-a1099/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-d30-xl-connected-a1100/",
+      "destination": "/cecotec/bongo-d30-xl-connected-a1100/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-d30-xl-connected-a1100",
+      "destination": "/cecotec/bongo-d30-xl-connected-a1100/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-d40-xl-connected-a1101/",
+      "destination": "/cecotec/bongo-d40-xl-connected-a1101/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-d40-xl-connected-a1101",
+      "destination": "/cecotec/bongo-d40-xl-connected-a1101/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-d40-xl-suspension-connected-a1102/",
+      "destination": "/cecotec/bongo-d40-xl-suspension-connected-a1102/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-d40-xl-suspension-connected-a1102",
+      "destination": "/cecotec/bongo-d40-xl-suspension-connected-a1102/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-v70-connected-a1127/",
+      "destination": "/cecotec/bongo-v70-connected-a1127/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-v70-connected-a1127",
+      "destination": "/cecotec/bongo-v70-connected-a1127/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-v55-2x2-connected-a1128/",
+      "destination": "/cecotec/bongo-v55-2x2-connected-a1128/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-v55-2x2-connected-a1128",
+      "destination": "/cecotec/bongo-v55-2x2-connected-a1128/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-y45-connected-a1129/",
+      "destination": "/cecotec/bongo-y45-connected-a1129/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-y45-connected-a1129",
+      "destination": "/cecotec/bongo-y45-connected-a1129/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-y65-connected-a1130/",
+      "destination": "/cecotec/bongo-y65-connected-a1130/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-y65-connected-a1130",
+      "destination": "/cecotec/bongo-y65-connected-a1130/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-doble-y85-2x2-xxl-connected-a1131/",
+      "destination": "/cecotec/bongo-doble-y85-2x2-xxl-connected-a1131/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-doble-y85-2x2-xxl-connected-a1131",
+      "destination": "/cecotec/bongo-doble-y85-2x2-xxl-connected-a1131/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-g40-xxl-connected-a1137/",
+      "destination": "/cecotec/bongo-g40-xxl-connected-a1137/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-g40-xxl-connected-a1137",
+      "destination": "/cecotec/bongo-g40-xxl-connected-a1137/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-gs50-xxl-connected-a1138/",
+      "destination": "/cecotec/bongo-gs50-xxl-connected-a1138/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-gs50-xxl-connected-a1138",
+      "destination": "/cecotec/bongo-gs50-xxl-connected-a1138/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-d20e-connected-a1169/",
+      "destination": "/cecotec/bongo-d20e-connected-a1169/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-d20e-connected-a1169",
+      "destination": "/cecotec/bongo-d20e-connected-a1169/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-gs65-2x2-xxl-connected-a1181/",
+      "destination": "/cecotec/bongo-gs65-2x2-xxl-connected-a1181/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/cecotec-bongo-gs65-2x2-xxl-connected-a1181",
+      "destination": "/cecotec/bongo-gs65-2x2-xxl-connected-a1181/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zrino-a1020/",
+      "destination": "/zwheel/zrino-a1020/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zrino-a1020",
+      "destination": "/zwheel/zrino-a1020/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zrino-a1030/",
+      "destination": "/zwheel/zrino-a1030/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zrino-a1030",
+      "destination": "/zwheel/zrino-a1030/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zrino-a1031/",
+      "destination": "/zwheel/zrino-a1031/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zrino-a1031",
+      "destination": "/zwheel/zrino-a1031/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zrino-a1070/",
+      "destination": "/zwheel/zrino-a1070/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zrino-a1070",
+      "destination": "/zwheel/zrino-a1070/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zrino-ultra-a1231/",
+      "destination": "/zwheel/zrino-ultra-a1231/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zrino-ultra-a1231",
+      "destination": "/zwheel/zrino-ultra-a1231/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zrino-duo-a1021/",
+      "destination": "/zwheel/zrino-duo-a1021/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zrino-duo-a1021",
+      "destination": "/zwheel/zrino-duo-a1021/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zrino-duo-a1029/",
+      "destination": "/zwheel/zrino-duo-a1029/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zrino-duo-a1029",
+      "destination": "/zwheel/zrino-duo-a1029/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zfox-a1026/",
+      "destination": "/zwheel/zfox-a1026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zfox-a1026",
+      "destination": "/zwheel/zfox-a1026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zfox-a1027/",
+      "destination": "/zwheel/zfox-a1027/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zfox-a1027",
+      "destination": "/zwheel/zfox-a1027/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zlion-x-a1028/",
+      "destination": "/zwheel/zlion-x-a1028/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zlion-x-a1028",
+      "destination": "/zwheel/zlion-x-a1028/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zcougar-a1038/",
+      "destination": "/zwheel/zcougar-a1038/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zcougar-a1038",
+      "destination": "/zwheel/zcougar-a1038/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zcougar-a1039/",
+      "destination": "/zwheel/zcougar-a1039/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zcougar-a1039",
+      "destination": "/zwheel/zcougar-a1039/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zcougar-duo-a1040/",
+      "destination": "/zwheel/zcougar-duo-a1040/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zcougar-duo-a1040",
+      "destination": "/zwheel/zcougar-duo-a1040/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zlion-x-max-a1051/",
+      "destination": "/zwheel/zlion-x-max-a1051/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zlion-x-max-a1051",
+      "destination": "/zwheel/zlion-x-max-a1051/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zfox-max-a1068/",
+      "destination": "/zwheel/zfox-max-a1068/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zfox-max-a1068",
+      "destination": "/zwheel/zfox-max-a1068/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zfox-max-a1072/",
+      "destination": "/zwheel/zfox-max-a1072/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zfox-max-a1072",
+      "destination": "/zwheel/zfox-max-a1072/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zlion-pro-a1084/",
+      "destination": "/zwheel/zlion-pro-a1084/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zlion-pro-a1084",
+      "destination": "/zwheel/zlion-pro-a1084/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-s1-a1119/",
+      "destination": "/zwheel/s1-a1119/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-s1-a1119",
+      "destination": "/zwheel/s1-a1119/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-s2-a1120/",
+      "destination": "/zwheel/s2-a1120/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-s2-a1120",
+      "destination": "/zwheel/s2-a1120/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-s4-a1121/",
+      "destination": "/zwheel/s4-a1121/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-s4-a1121",
+      "destination": "/zwheel/s4-a1121/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zwolf-a1199/",
+      "destination": "/zwheel/zwolf-a1199/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zwolf-a1199",
+      "destination": "/zwheel/zwolf-a1199/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zwolf-a1200/",
+      "destination": "/zwheel/zwolf-a1200/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zwolf-a1200",
+      "destination": "/zwheel/zwolf-a1200/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zwolf-duo-a1201/",
+      "destination": "/zwheel/zwolf-duo-a1201/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zwolf-duo-a1201",
+      "destination": "/zwheel/zwolf-duo-a1201/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zlion-nitro-a1225/",
+      "destination": "/zwheel/zlion-nitro-a1225/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zlion-nitro-a1225",
+      "destination": "/zwheel/zlion-nitro-a1225/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zlion-nitro-a1226/",
+      "destination": "/zwheel/zlion-nitro-a1226/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zlion-nitro-a1226",
+      "destination": "/zwheel/zlion-nitro-a1226/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zcougar-gt-a1240/",
+      "destination": "/zwheel/zcougar-gt-a1240/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/zwheel-zcougar-gt-a1240",
+      "destination": "/zwheel/zcougar-gt-a1240/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-f2-e-b1002/",
+      "destination": "/ninebot/f2-e-b1002/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-f2-e-b1002",
+      "destination": "/ninebot/f2-e-b1002/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-f2-plus-e-b1003/",
+      "destination": "/ninebot/f2-plus-e-b1003/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-f2-plus-e-b1003",
+      "destination": "/ninebot/f2-plus-e-b1003/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-f2-pro-e-b1004/",
+      "destination": "/ninebot/f2-pro-e-b1004/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-f2-pro-e-b1004",
+      "destination": "/ninebot/f2-pro-e-b1004/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-f2-e-ii-b1103/",
+      "destination": "/ninebot/f2-e-ii-b1103/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-f2-e-ii-b1103",
+      "destination": "/ninebot/f2-e-ii-b1103/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-f2-pro-e-ii-b1104/",
+      "destination": "/ninebot/f2-pro-e-ii-b1104/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ninebot-f2-pro-e-ii-b1104",
+      "destination": "/ninebot/f2-pro-e-ii-b1104/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-street-a1151/",
+      "destination": "/smartgyro/street-a1151/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/smartgyro-street-a1151",
+      "destination": "/smartgyro/street-a1151/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-air-b1042/",
+      "destination": "/niu/kqi-air-b1042/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-air-b1042",
+      "destination": "/niu/kqi-air-b1042/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-air-x-b1043/",
+      "destination": "/niu/kqi-air-x-b1043/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-air-x-b1043",
+      "destination": "/niu/kqi-air-x-b1043/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-100p-b1082/",
+      "destination": "/niu/kqi-100p-b1082/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-100p-b1082",
+      "destination": "/niu/kqi-100p-b1082/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-100f-b1083/",
+      "destination": "/niu/kqi-100f-b1083/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-100f-b1083",
+      "destination": "/niu/kqi-100f-b1083/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-200p-b1110/",
+      "destination": "/niu/kqi-200p-b1110/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-200p-b1110",
+      "destination": "/niu/kqi-200p-b1110/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-200f-b1111/",
+      "destination": "/niu/kqi-200f-b1111/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-200f-b1111",
+      "destination": "/niu/kqi-200f-b1111/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-300p-b1053-b1129/",
+      "destination": "/niu/kqi-300p-b1053-b1129/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-300p-b1053-b1129",
+      "destination": "/niu/kqi-300p-b1053-b1129/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-300x-b1054-b1128/",
+      "destination": "/niu/kqi-300x-b1054-b1128/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/niu-kqi-300x-b1054-b1128",
+      "destination": "/niu/kqi-300x-b1054-b1128/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dt-togo-12-a1132/",
+      "destination": "/minimotors/dt-togo-12-a1132/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-dt-togo-12-a1132",
+      "destination": "/minimotors/dt-togo-12-a1132/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-mini-special-13-a1145/",
+      "destination": "/minimotors/mini-special-13-a1145/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-mini-special-13-a1145",
+      "destination": "/minimotors/mini-special-13-a1145/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-mini-special-17-5-a1146/",
+      "destination": "/minimotors/mini-special-17-5-a1146/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-mini-special-17-5-a1146",
+      "destination": "/minimotors/mini-special-17-5-a1146/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-mini-special-21-a1147/",
+      "destination": "/minimotors/mini-special-21-a1147/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-mini-special-21-a1147",
+      "destination": "/minimotors/mini-special-21-a1147/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-mini-special-dual-12-a1148/",
+      "destination": "/minimotors/mini-special-dual-12-a1148/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-mini-special-dual-12-a1148",
+      "destination": "/minimotors/mini-special-dual-12-a1148/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-mini-special-dual-15-6-a1149/",
+      "destination": "/minimotors/mini-special-dual-15-6-a1149/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-mini-special-dual-15-6-a1149",
+      "destination": "/minimotors/mini-special-dual-15-6-a1149/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-mini-special-dual-21-a1150/",
+      "destination": "/minimotors/mini-special-dual-21-a1150/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/minimotors-mini-special-dual-21-a1150",
+      "destination": "/minimotors/mini-special-dual-21-a1150/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/olsson-fresh-a1047/",
+      "destination": "/olsson/fresh-a1047/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/olsson-fresh-a1047",
+      "destination": "/olsson/fresh-a1047/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/olsson-fresh-slim-a1117/",
+      "destination": "/olsson/fresh-slim-a1117/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/olsson-fresh-slim-a1117",
+      "destination": "/olsson/fresh-slim-a1117/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/olsson-fresh-advanced-a1069/",
+      "destination": "/olsson/fresh-advanced-a1069/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/olsson-fresh-advanced-a1069",
+      "destination": "/olsson/fresh-advanced-a1069/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/olsson-mamba-lite-a1071/",
+      "destination": "/olsson/mamba-lite-a1071/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/olsson-mamba-lite-a1071",
+      "destination": "/olsson/mamba-lite-a1071/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/olsson-mamba-xtrem-dual-a1180/",
+      "destination": "/olsson/mamba-xtrem-dual-a1180/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/olsson-mamba-xtrem-dual-a1180",
+      "destination": "/olsson/mamba-xtrem-dual-a1180/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/olsson-quantum-a1184/",
+      "destination": "/olsson/quantum-a1184/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/olsson-quantum-a1184",
+      "destination": "/olsson/quantum-a1184/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/adasmart-x-b1067/",
+      "destination": "/adasmart/x-b1067/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/adasmart-x-b1067",
+      "destination": "/adasmart/x-b1067/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/adasmart-xe-b1077/",
+      "destination": "/adasmart/xe-b1077/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/adasmart-xe-b1077",
+      "destination": "/adasmart/xe-b1077/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/adasmart-tank-b1087/",
+      "destination": "/adasmart/tank-b1087/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/adasmart-tank-b1087",
+      "destination": "/adasmart/tank-b1087/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-bison-a1085/",
+      "destination": "/ecoxtrem/bison-a1085/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-bison-a1085",
+      "destination": "/ecoxtrem/bison-a1085/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-linear-a1157/",
+      "destination": "/ecoxtrem/linear-a1157/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-linear-a1157",
+      "destination": "/ecoxtrem/linear-a1157/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-m41-armored-a1224/",
+      "destination": "/ecoxtrem/m41-armored-a1224/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-m41-armored-a1224",
+      "destination": "/ecoxtrem/m41-armored-a1224/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-deimos-a1229/",
+      "destination": "/ecoxtrem/deimos-a1229/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-deimos-a1229",
+      "destination": "/ecoxtrem/deimos-a1229/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-deimos-dual-a1228/",
+      "destination": "/ecoxtrem/deimos-dual-a1228/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ecoxtrem-deimos-dual-a1228",
+      "destination": "/ecoxtrem/deimos-dual-a1228/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ice-q3-evo-a1065/",
+      "destination": "/ice/q3-evo-a1065/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ice-q3-evo-a1065",
+      "destination": "/ice/q3-evo-a1065/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ice-q3-evo-one-a1066/",
+      "destination": "/ice/q3-evo-one-a1066/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ice-q3-evo-one-a1066",
+      "destination": "/ice/q3-evo-one-a1066/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ice-m5-a1013/",
+      "destination": "/ice/m5-a1013/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/ice-m5-a1013",
+      "destination": "/ice/m5-a1013/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/teverun-fighter-mini-q-b1100/",
+      "destination": "/teverun/fighter-mini-q-b1100/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/teverun-fighter-mini-q-b1100",
+      "destination": "/teverun/fighter-mini-q-b1100/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/rovoron-s7-b1146/",
+      "destination": "/rovoron/s7-b1146/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/rovoron-s7-b1146",
+      "destination": "/rovoron/s7-b1146/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/masscity-blade-m10-pro-a1086/",
+      "destination": "/masscity/blade-m10-pro-a1086/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/masscity-blade-m10-pro-a1086",
+      "destination": "/masscity/blade-m10-pro-a1086/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/masscity-blade-m10-a1088/",
+      "destination": "/masscity/blade-m10-a1088/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/masscity-blade-m10-a1088",
+      "destination": "/masscity/blade-m10-a1088/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/joyor-c10-a1153/",
+      "destination": "/joyor/c10-a1153/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/joyor-c10-a1153",
+      "destination": "/joyor/c10-a1153/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/odyssr-rodeo-mono-b1144/",
+      "destination": "/odyssr/rodeo-mono-b1144/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/odyssr-rodeo-mono-b1144",
+      "destination": "/odyssr/rodeo-mono-b1144/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/odyssr-rodeo-dual-b1144/",
+      "destination": "/odyssr/rodeo-dual-b1144/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/odyssr-rodeo-dual-b1144",
+      "destination": "/odyssr/rodeo-dual-b1144/",
+      "statusCode": 301
+    },
+    {
+      "source": "/marcas/:brand/",
+      "destination": "/:brand/",
+      "statusCode": 301
+    },
+    {
+      "source": "/marcas/:brand",
+      "destination": "/:brand/",
+      "statusCode": 301
+    },
+    {
+      "source": "/marcas/",
+      "destination": "/catalogo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/marcas",
+      "destination": "/catalogo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos/",
+      "destination": "/catalogo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/modelos",
+      "destination": "/catalogo/",
       "statusCode": 301
     }
   ],
@@ -23,7 +2608,10 @@
     {
       "source": "/img/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ]
