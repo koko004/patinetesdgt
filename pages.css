@@ -49,7 +49,9 @@
 .page-wrap .dgt-list h2{margin-top:0}
 .page-wrap .dgt-list p{line-height:1.65}
 .page-wrap .dgt-list ol,.page-wrap .dgt-list ul{line-height:1.7}
-.page-wrap .dgt-list a{color:var(--acc)}
+.page-wrap .dgt-list a:not(.btn-sm){color:var(--acc)}
+.page-wrap .dgt-list a.btn-sm.buy{color:#fff}
+.page-wrap .dgt-list a.btn-sm.detail{color:#0a3cc0}
 .guide-page .page-hero{margin-bottom:16px}
 @media(max-width:860px){
   .product-hero{grid-template-columns:1fr;padding:14px}
