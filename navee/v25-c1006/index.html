@@ -46,7 +46,12 @@
 <nav class="breadcrumbs" aria-label="Migas de pan"><a href="/">Inicio</a> <span class="sep">›</span> <a href="/navee/">Navee</a> <span class="sep">›</span> <span>V25-P</span></nav>
 <article class="product-page">
   <div class="product-hero">
-    <div class="product-photo"><img src="/img/f113.webp" alt="Navee V25-P homologado DGT" width="600" height="450" loading="eager" decoding="async"></div>
+    <div class="product-photo">
+      <button type="button" class="product-photo-btn" id="product-photo-btn" aria-label="Ampliar foto de Navee V25-P" title="Pulsa para ampliar la foto">
+        <img src="/img/f113.webp" alt="Navee V25-P homologado DGT" width="600" height="450" loading="eager" decoding="async">
+        <span class="photo-zoom" aria-hidden="true">🔍 Ampliar foto</span>
+      </button>
+    </div>
     <div class="product-summary">
       <a class="brand" href="/navee/">Navee</a>
       <h1>Navee V25-P <span class="h1-sub">homologado DGT</span></h1>
@@ -147,5 +152,46 @@
     </div>
   </div>
 </footer>
+<div class="modal-bg lightbox-layer" id="lightbox-bg" aria-hidden="true">
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada de Navee V25-P">
+    <button type="button" class="lightbox-close" data-close-lightbox aria-label="Cerrar foto ampliada" title="Cerrar">×</button>
+    <img id="lightbox-img" alt="">
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+</div>
+<script>
+(() => {
+  const trigger = document.getElementById('product-photo-btn');
+  const bg = document.getElementById('lightbox-bg');
+  const img = document.getElementById('lightbox-img');
+  const caption = document.getElementById('lightbox-caption');
+  const closeBtn = bg.querySelector('[data-close-lightbox]');
+  if (!trigger || !bg || !img || !caption || !closeBtn) return;
+  const photo = trigger.querySelector('img');
+  const open = () => {
+    img.src = photo.currentSrc || photo.src;
+    img.alt = photo.alt || '';
+    caption.textContent = photo.alt || '';
+    bg.classList.add('open');
+    bg.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  };
+  const close = () => {
+    if (!bg.classList.contains('open')) return;
+    bg.classList.remove('open');
+    bg.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    trigger.focus();
+  };
+  trigger.addEventListener('click', open);
+  bg.addEventListener('click', event => {
+    if (event.target === bg || event.target.closest('[data-close-lightbox]')) close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && bg.classList.contains('open')) close();
+  });
+})();
+</script>
 </body>
 </html>
