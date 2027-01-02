@@ -26,11 +26,11 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
     Masscity/iScooter, ICe/NIU, Joyor/Urban Glide, Ninebot, ZWHEEL, etc.).
   - Se sustituyeron imágenes incorrectas (logo de Xiaomi en la 5 Max, banner
     de INMOTION Climber) por fotos del producto.
-- **167 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
+- **168 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
   enlaces por tienda).
-- **87 fichas** no tienen oferta observada en la última pasada de scraping;
+- **86 fichas** no tienen oferta observada en la última pasada de scraping;
   mantienen precio orientativo y enlace directo a ficha de producto (oficial o tienda).
-- **48 fichas** mantienen precio estimado; el resto usa precio observado o PVP oficial.
+- **47 fichas** mantienen precio estimado; el resto usa precio observado o PVP oficial.
 
 ## Datos corregidos/extraídos de fuentes oficiales o verificables
 
@@ -350,6 +350,22 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
   detalle, la ficha permanece abierta al cerrar el visor y el foco vuelve a la
   imagen de origen. El botón de comparar conserva su comportamiento sin abrir
   el visor.
+
+
+## Actualización 2027-01-02: revisión de precios de Teverun
+
+- **Blade Mini Ultra (B1118)**: el precio de MyUrbanScoot había pasado de
+  1149 € a **1299 €** (IVA incluido, en stock), pero la ficha conservaba el
+  precio antiguo. Se actualiza a 1299 € y se añaden comparativas vigentes:
+  Solorueda 1299 €, Sabway 1399,99 €, Dualtron 1490 € e Imoveblue 1499 €.
+- **Fighter Mini (B1029)**: se corrige de 1590 € (estimado) a **1290 €** en
+  Imoveblue, en stock y para la versión de 52 V 21 Ah (20,8 Ah comerciales).
+- **Space (B1130)**: se confirma el precio de **990 €** en Imoveblue y se
+  añaden Dualtron 999 € y EPTV 999 €.
+- **Fighter Mini Q (B1100)**: se confirman los precios vigentes: Volt Urban
+  790 €, Dualtron 799 € e Imoveblue 799 €.
+- Las 4 fichas de Teverun quedan con precio observado y enlace de la mejor
+  oferta coherente con el precio mostrado.
 
 ## Pendiente
 
