@@ -3,8 +3,15 @@
 ## Dominio canónico y Search Console
 
 - Dominio canónico: `https://www.patinetesdgt.com/`.
-- `vercel.json` redirige con 301 a `www.patinetesdgt.com` desde:
-  `patinetesdgt.com`, `patinetesdgt.es` y `www.patinetesdgt.es`.
+- `vercel.json` incluye redirecciones 301 a `www.patinetesdgt.com` desde
+  `patinetesdgt.com`, `patinetesdgt.es` y `www.patinetesdgt.es`. El apex
+  `patinetesdgt.com` ya redirige con 308 de Vercel a `www.patinetesdgt.com`.
+- **Cloudflare:** la zona `.es` está proxificada por Cloudflare delante del
+  origen y actualmente devuelve 200 (no aplica la redirección de Vercel). Crear
+  una Redirect Rule 301 en Cloudflare para `patinetesdgt.es` y
+  `www.patinetesdgt.es` hacia `https://www.patinetesdgt.com/${path}` (o cambiar
+  el DNS a Vercel si se quiere que gestione el dominio). Mientras tanto, todas
+  las páginas `.es` ya llevan canonical a `.com`.
 - `robots.txt` y `sitemap.xml` solo contienen el dominio canónico.
 - En Google Search Console: mantener las dos propiedades historicas como
   «Dominio»/«Prefijo», pero dejar solo `https://www.patinetesdgt.com/` como

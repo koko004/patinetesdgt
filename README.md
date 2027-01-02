@@ -63,9 +63,9 @@ node scripts/build_pages.mjs
 Esto crea `modelos/<id>/index.html`, `marcas/<marca>/index.html`, `guias/`,
 `sobre-nosotros/`, `sitemap.xml` y `robots.txt` con URLs canónicas en
 `https://www.patinetesdgt.com`. Ejecútalo después de actualizar precios o datos
-antes de hacer commit. `vercel.json` redirige con 301 los demás dominios
-(`patinetesdgt.es`, `www.patinetesdgt.es` y `patinetesdgt.com`) al dominio
-canónico `www.patinetesdgt.com`.
+antes de hacer commit. `vercel.json` incluye redirecciones 301 al dominio
+canónico `www.patinetesdgt.com`; si el dominio `.es` está detrás de Cloudflare,
+configura allí una Redirect Rule 301 (ver `SEO.md`).
 
 ## Vigilancia DGT
 
