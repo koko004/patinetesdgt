@@ -69,14 +69,31 @@ for (const [img, brands] of imgBrands) {
   }
 }
 
-const files = fs.readdirSync(path.join(root, 'img'));
+const imgDir = path.join(root, 'img');
+const files = fs.readdirSync(imgDir, { withFileTypes: true }).filter(d => d.isFile()).map(d => d.name);
 const used = new Set(ENRICHED.map(e => e.img).filter(Boolean).map(p => path.basename(p)));
 const unused = files.filter(f => !used.has(f));
 check(unused.length === 0, `imagenes sin usar: ${unused.slice(0, 5).join(', ')}`);
+
+const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+const brandSlug = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const brandSlugs = new Set([...ENRICHED.map(e => brandSlug(e.marca)), ...DGT_LIST.map(r => brandSlug(r[0]))]);
+const brandsDir = path.join(imgDir, 'brands');
+let logoCount = 0;
+if (fs.existsSync(brandsDir)) {
+  const logoFiles = fs.readdirSync(brandsDir).filter(f => !f.startsWith('.'));
+  logoCount = logoFiles.length;
+  for (const f of logoFiles) {
+    const slug = f.replace(/\.webp$/i, '');
+    check(/\.webp$/.test(f), `logo de marca no webp: ${f}`);
+    check(brandSlugs.has(slug), `logo de marca desconocido: ${f}`);
+    check(fs.statSync(path.join(brandsDir, f)).size > 0, `logo de marca vacio: ${f}`);
+  }
+}
 
 if (errors.length) {
   console.error(`VALIDACION FALLIDA (${errors.length}):`);
   for (const err of errors.slice(0, 30)) console.error(' - ' + err);
   process.exit(1);
 }
-console.log(`OK: ${ENRICHED.length} fichas completas, ${DGT_LIST.length} modelos DGT, ${used.size} imagenes`);
+console.log(`OK: ${ENRICHED.length} fichas completas, ${DGT_LIST.length} modelos DGT, ${used.size} imagenes, ${logoCount} logos de marca`);

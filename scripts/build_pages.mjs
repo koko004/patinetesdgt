@@ -349,6 +349,26 @@ ${crumb.html}
   });
 }
 
+function brandInitials(name) {
+  const words = String(name || '').replace(/[.,]/g, ' ').split(/[\s/\-]+/).filter(Boolean);
+  if (!words.length) return '?';
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return (words[0][0] + words[1][0]).toUpperCase();
+}
+function brandHue(key) {
+  let h = 0;
+  for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 360;
+  return h;
+}
+function brandLogoHtml(b, size = '') {
+  const logoFile = path.join(ROOT, 'img', 'brands', `${b.key}.webp`);
+  const cls = `brand-logo${size ? ` brand-logo-${size}` : ''}`;
+  if (fs.existsSync(logoFile)) {
+    return `<span class="${cls}" aria-hidden="true"><img src="/img/brands/${b.key}.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>`;
+  }
+  return `<span class="${cls} brand-logo-mono" style="--bh:${brandHue(b.key)}" aria-hidden="true">${esc(brandInitials(b.display))}</span>`;
+}
+
 function brandPage(b) {
   const name = b.display;
   const canonical = brandUrl(name);
@@ -379,10 +399,13 @@ function brandPage(b) {
   const lds = [crumb.json]; if (listLd) lds.unshift(listLd);
   const body = `<main class="wrap page-wrap">
 ${crumb.html}
-<header class="page-hero">
-  <p class="kicker">Marca homologada DGT</p>
-  <h1>Patinetes ${esc(name)} homologados por la DGT</h1>
-  <p class="lead">${esc(descText)}</p>
+<header class="page-hero brand-hero">
+  ${brandLogoHtml(b, 'lg')}
+  <div>
+    <p class="kicker">Marca homologada DGT</p>
+    <h1>Patinetes ${esc(name)} homologados por la DGT</h1>
+    <p class="lead">${esc(descText)}</p>
+  </div>
 </header>
 ${cards ? `<section class="dgt-list page-section"><h2>Patinetes ${esc(name)} con ficha técnica y precio</h2><div class="grid model-grid">${cards}</div></section>` : ''}
 <section class="dgt-list page-section">
@@ -399,7 +422,11 @@ function catalogPage() {
   const canonical = `${SITE}/catalogo/`;
   const crumb = breadcrumbs([{ name: 'Inicio', url: `${SITE}/` }, { name: 'Catálogo', url: canonical }]);
   const sortedModels = ENRICHED.slice().sort((a, b) => (prettyBrand(a.marca) + ' ' + a.modelo).localeCompare(prettyBrand(b.marca) + ' ' + b.modelo, 'es'));
-  const brandCards = brands.map(b => `<article class="brand-card"><h2><a href="${brandPath(b.display)}">${esc(b.display)}</a></h2><p><b>${b.dgt.length}</b> ${b.dgt.length === 1 ? 'modelo' : 'modelos'} en el listado DGT${b.models.length ? ` · <b>${b.models.length}</b> ${b.models.length === 1 ? 'ficha con precio' : 'fichas con precio'}` : ''}</p><a class="btn-sm detail" href="${brandPath(b.display)}">Ver ${esc(b.display)}</a></article>`).join('');
+  const brandCards = brands.map(b => `<article class="brand-card">
+    <div class="brand-head">${brandLogoHtml(b)}<h2><a href="${brandPath(b.display)}">${esc(b.display)}</a></h2></div>
+    <p><b>${b.dgt.length}</b> ${b.dgt.length === 1 ? 'modelo' : 'modelos'} en el listado DGT${b.models.length ? ` · <b>${b.models.length}</b> ${b.models.length === 1 ? 'ficha con precio' : 'fichas con precio'}` : ''}</p>
+    <a class="btn-sm detail" href="${brandPath(b.display)}">Ver ${esc(b.display)}</a>
+  </article>`).join('');
   const body = `<main class="wrap page-wrap">
 ${crumb.html}
 <header class="page-hero"><p class="kicker">Catálogo DGT</p><h1>Catálogo de patinetes homologados por la DGT</h1><p class="lead">Explora por marca o modelo las ${brands.length} marcas presentes en el listado oficial de certificados VMP y las ${ENRICHED.length} fichas con precio, autonomía, potencia y tiendas.</p></header>
