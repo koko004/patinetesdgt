@@ -1,0 +1,40 @@
+name: DGT Watch
+
+on:
+  schedule:
+    # Cada 6 horas; la DGT suele publicar cambios por la mañana
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dgt-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Comprobar listado oficial de la DGT
+        run: >-
+          python3 scraper/dgt_watch.py --once --apply
+          --out scraper/dgt_snapshots
+          --state scraper/dgt_watch_state.json
+      - name: Publicar cambios si el listado ha cambiado
+        run: |
+          if git diff --quiet -- data.js && [ -z "$(git status --porcelain -- data.js scraper/dgt_snapshots)" ]; then
+            echo "Sin cambios en el listado oficial DGT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js
+          if [ -d scraper/dgt_snapshots ]; then git add scraper/dgt_snapshots; fi
+          git commit -m "Actualiza listado oficial VMP de la DGT"
+          git push

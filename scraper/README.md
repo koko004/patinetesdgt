@@ -68,6 +68,35 @@ ejemplo un aviso o cambio de web) el script detecta que hay menos de 50
 filas y aborta sin modificar `data.js`. Una ficha puede tener varios
 certificados separados por comas; se conservan los que sigan vigentes.
 
+## Vigilancia automatica de la DGT (`dgt_watch.py`)
+
+La web de la DGT puede estar caida o en mantenimiento y devolver un portal sin
+la tabla de certificados. `dgt_watch.py` comprueba la URL periodicamente,
+registra el estado y solo cuando detecta una tabla valida (>50 filas) y cambios
+respecto a `DGT_LIST` guarda una copia y actualiza `data.js`:
+
+```bash
+python3 dgt_watch.py --once            # una comprobacion (para cron/CI)
+python3 dgt_watch.py --once --apply    # aplica cambios en DGT_LIST
+python3 dgt_watch.py --interval 900    # vigilancia continua cada 15 min
+python3 dgt_watch.py --status          # ver ultimo estado guardado
+```
+
+- Estado: `scraper/dgt_watch_state.json` (ignorado por git).
+- Copias cuando cambia el listado: `scraper/dgt_snapshots/` con HTML original,
+  JSON normalizado (`rows`, `sha256`, número de modelos/marcas) y `.diff.txt`
+  con altas y bajas.
+- Si la DGT devuelve un portal de mantenimiento, un error HTTP/timeout o una
+  tabla incompleta, no modifica nada y queda registrado como `inactive`.
+- El workflow `.github/workflows/dgt-watch.yml` lanza la comprobacion cada 6
+  horas con `--once --apply`; si el listado cambia, hace commit y push de
+  `data.js` y del snapshot para que Vercel redespliegue.
+- Para cron local:
+
+```cron
+17 */6 * * * cd /ruta/a/patinetesdgt/scraper && python3 dgt_watch.py --once --apply >> dgt_watch.log 2>&1
+```
+
 ## Actualizacion periodica de precios
 
 ```bash

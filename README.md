@@ -51,3 +51,10 @@ sobrescribir con `CHROME_PATH`). Ver detalles y flujo de actualización en
 ```bash
 node scripts/validate.mjs
 ```
+
+## Vigilancia DGT
+
+`scraper/dgt_watch.py` comprueba la web oficial de certificados VMP, registra
+cuándo está caída y, cuando vuelve con una tabla válida, descarga snapshots y
+actualiza `DGT_LIST` si hay altas/bajas. El workflow `.github/workflows/dgt-watch.yml`
+lo ejecuta cada 6 horas. Más detalles en `scraper/README.md`.

@@ -26,11 +26,11 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
     Masscity/iScooter, ICe/NIU, Joyor/Urban Glide, Ninebot, ZWHEEL, etc.).
   - Se sustituyeron imágenes incorrectas (logo de Xiaomi en la 5 Max, banner
     de INMOTION Climber) por fotos del producto.
-- **168 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
+- **208 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
   enlaces por tienda).
-- **86 fichas** no tienen oferta observada en la última pasada de scraping;
+- **46 fichas** no tienen oferta observada en la última pasada de scraping;
   mantienen precio orientativo y enlace directo a ficha de producto (oficial o tienda).
-- **47 fichas** mantienen precio estimado; el resto usa precio observado o PVP oficial.
+- **25 fichas** mantienen precio estimado; el resto usa precio observado o PVP oficial.
 
 ## Datos corregidos/extraídos de fuentes oficiales o verificables
 
@@ -366,6 +366,56 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
   790 €, Dualtron 799 € e Imoveblue 799 €.
 - Las 4 fichas de Teverun quedan con precio observado y enlace de la mejor
   oferta coherente con el precio mostrado.
+
+
+## Actualización 2027-01-02: revisión de precios de marcas principales
+
+Se revisaron en vivo 141 URLs de tiendas/oficiales de Ecoxtrem, Kaabo/ThetaTau,
+Minimotors/Dualtron, Odyssr, Rovoron, SmartGyro, Segway/Ninebot y ZWHEEL
+(además de las 7 fichas de Segway en su tienda oficial). Resultado: **66 fichas
+actualizadas**; las ofertas pasan de 168 a 208 fichas y los precios estimados
+bajan de 47 a 25.
+
+- **SmartGyro**: Rockway Pro Evo 599 € (oficial/Taller del Patinete), Rockway
+  EVO 789 € (Patinete Store), Crossover Dual Max 2 649 €, Crossover Dual Max 2
+  LR 859 €, Crossover Dual XT 849 €, Rockway GT 499 €, Rockway GT Dual 679 €,
+  Raptor Dual Evo 999 € / LR 1199 €, K1 429 €, Z-One 279 €. Raptor 13/18/23 Ah
+  actualizados a 1290/1490/1690 € con enlaces de variante de Imoveblue
+  (precio de distribuidor con stock «Consultar»). K2, Crossover Dual Max
+  antiguos y Ryder 17.5 siguen como estimación porque sus páginas oficiales ya
+  no publican precio.
+- **Rovoron**: R7 1049 €, R7 Pro 1399 €, R5 929 €, R5 Pro 1290 € (URL canónica
+  actualizada); S7 2349 € se mantiene verificado.
+- **Minimotors / Dualtron**: enlaces a variante exacta y precio actual en
+  Aminia Special 899 €, Aminia Special Long Body 1399 €, Togo Plus 12Ah 639,99 €
+  (15Ah 660 € en Imoveblue, consultar stock), Togo Limited 12Ah/15Ah 699/898 €,
+  Forever 27Ah 1199 € / 18,2Ah 999,99 €, Forever Limited 1290 €, Victor 27Ah
+  1899 € / 30Ah 1999 €, Victor Limited 1899 €, Luxury Plus 31,5Ah 1999,99 € y
+  Sonic Alien 3799 €. Las URL de WooCommerce llevan los parámetros de variante
+  para que el precio mostrado coincida con la ficha.
+- **Kaabo / ThetaTau**: se sustituyen los enlaces oficiales sin precio por
+  ofertas españolas verificadas: Urban 735 € (Sabway, B1149), Wolf Warrior X
+  1899 € (Imoveblue, B1150), Mantis X 1339 € (Taller del Patinete, B1163) y
+  Mantis King GT 2054,90 € (Monorim Spain, A1098).
+- **Ecoxtrem**: M41 Tank Dual 20Ah 1049 € en tienda oficial; se retiran ofertas
+  de Patinete Store sin stock/precio; resto verificados (M41 Tank 599 €, Boop
+  599 €, M41 Tank Dual 16Ah 788 €, etc.).
+- **Segway / Ninebot**: los 7 precios de la tienda oficial Segway siguen
+  vigentes (749/1499/899/1099/649/399/449 €) y los 11 de Ninebot también; se
+  añade oferta enlazada a las 5 fichas de Ninebot que solo tenían enlace de
+  compra.
+- **Odyssr y ZWHEEL**: precios verificados sin cambios; en ZWHEEL se actualizan
+  dos URLs canónicas de Monorim (ZLion X 369 € y S4 449 €).
+- Auditoría HTTP de las 317 URLs únicas actuales: sin 404/410 (los 429
+  restantes son límites antibots ya comprobados en navegador).
+
+## Vigilancia de la DGT
+
+La web de certificados VMP sigue devolviendo el portal de mantenimiento sin
+tabla (0 filas). Se añade `scraper/dgt_watch.py` para comprobar la página
+periódicamente, guardar snapshots HTML/JSON/diff cuando vuelva y aplicar los
+cambios a `DGT_LIST` con `--apply`; el workflow `dgt-watch.yml` lo ejecuta cada
+6 horas y solo hace commit si hay cambios reales.
 
 ## Pendiente
 
