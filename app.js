@@ -1,7 +1,8 @@
 const $=id=>document.getElementById(id);
 const grid=$('grid'),count=$('count'),q=$('q'),fMarca=$('f-marca'),fPot=$('f-pot'),
   fOrden=$('f-orden'),fFicha=$('f-ficha'),stats=$('stats'),dgtBody=$('dgt-body'),
-  q2=$('q2'),modalBg=$('modal-bg'),modal=$('modal'),cmpBg=$('cmp-bg');
+  q2=$('q2'),modalBg=$('modal-bg'),modal=$('modal'),cmpBg=$('cmp-bg'),
+  lightboxBg=$('lightbox-bg'),lightboxImg=$('lightbox-img'),lightboxCaption=$('lightbox-caption');
 
 const ESC_MAP={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>ESC_MAP[c]);
@@ -35,9 +36,11 @@ const offerLinks=e=>{
   }).join('');
   return `<span class="offers">${links||'—'}</span>`;
 };
-const imgTag=(src,alt,cls)=>{
+const imgTag=(src,alt,cls,zoom)=>{
   const u=safeUrl(src);if(!u)return '';
-  return `<img${cls?` class="${esc(cls)}"`:''} loading="lazy" decoding="async" src="${esc(u)}" alt="${esc(alt)}" onerror="this.remove()">`;
+  const cl=zoom?(cls?cls+' zoomable':'zoomable'):cls;
+  const za=zoom?` tabindex="0" role="button" data-zoom aria-label="Ampliar foto de ${esc(alt)}"`:'';
+  return `<img${cl?` class="${esc(cl)}"`:''}${za} loading="lazy" decoding="async" src="${esc(u)}" alt="${esc(alt)}" onerror="this.remove()">`;
 };
 
 const marcas=[...new Set(ENRICHED.map(e=>e.marca))].sort((a,b)=>a.localeCompare(b,'es'));
@@ -94,9 +97,10 @@ const CMPROWS=[
  ['Certificado VMP',e=>e.cert,null,null],
  ['Tiendas',e=>offerLinks(e),null,null]
 ];
-let lastFocus=null;
+const overlayFocus=new WeakMap();
 function openOverlay(el){
-  lastFocus=document.activeElement;
+  if(!el)return;
+  if(!el.classList.contains('open'))overlayFocus.set(el,document.activeElement);
   el.classList.add('open');el.setAttribute('aria-hidden','false');
   const focusable=el.querySelector('button,a[href],input,select,[tabindex]');
   if(focusable)focusable.focus();
@@ -104,8 +108,23 @@ function openOverlay(el){
 function closeOverlay(el){
   if(!el)return;
   el.classList.remove('open');el.setAttribute('aria-hidden','true');
-  if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();
-  lastFocus=null;
+  const prev=overlayFocus.get(el);overlayFocus.delete(el);
+  if(prev&&typeof prev.focus==='function')prev.focus();
+}
+let lbReturnFocus=null;
+function openLightbox(src,alt,trigger){
+  const u=safeUrl(src);if(!u)return;
+  lbReturnFocus=trigger||document.activeElement;
+  lightboxImg.src=u;
+  lightboxImg.alt=alt||'';
+  lightboxCaption.textContent=alt||'';
+  openOverlay(lightboxBg);
+}
+function closeLightbox(){
+  if(!lightboxBg||!lightboxBg.classList.contains('open'))return;
+  closeOverlay(lightboxBg);
+  if(lbReturnFocus&&typeof lbReturnFocus.focus==='function')lbReturnFocus.focus();
+  lbReturnFocus=null;
 }
 function bestIdx(items,dir,numFn){
   if(!dir)return -1;
@@ -161,13 +180,22 @@ $('cmp-open').addEventListener('click',openCompare);
 $('cmp-clear').addEventListener('click',()=>{CMP=[];CMPSAVE();renderCmpBar();applyFilters();});
 cmpBg.addEventListener('click',e=>{if(e.target===cmpBg)closeOverlay(cmpBg);});
 modalBg.addEventListener('click',e=>{if(e.target===modalBg)closeOverlay(modalBg);});
+lightboxBg.addEventListener('click',e=>{if(e.target===lightboxBg)closeLightbox();});
 document.addEventListener('click',e=>{
+  const cl=e.target.closest('[data-close-lightbox]');
+  if(cl){e.preventDefault();closeLightbox();return;}
+  const z=e.target.closest('[data-zoom]');
+  if(z&&!e.target.closest('#lightbox-bg')){e.preventDefault();openLightbox(z.getAttribute('data-full')||z.currentSrc||z.src,z.alt,z);return;}
   const b=e.target.closest('[data-close]');
   if(b)closeOverlay($(b.getAttribute('data-close')));
 });
 document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.matches&&document.activeElement.matches('[data-zoom]')){
+    e.preventDefault();const z=document.activeElement;
+    openLightbox(z.getAttribute('data-full')||z.currentSrc||z.src,z.alt,z);return;
+  }
   if(e.key==='Tab'){
-    const open=document.querySelector('.modal-bg.open');
+    const open=[lightboxBg,modalBg,cmpBg].find(el=>el&&el.classList.contains('open'));
     if(!open)return;
     const f=[...open.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null);
     if(!f.length)return;
@@ -177,7 +205,8 @@ document.addEventListener('keydown',e=>{
     return;
   }
   if(e.key!=='Escape')return;
-  if(modalBg.classList.contains('open'))closeOverlay(modalBg);
+  if(lightboxBg.classList.contains('open'))closeLightbox();
+  else if(modalBg.classList.contains('open'))closeOverlay(modalBg);
   else if(cmpBg.classList.contains('open'))closeOverlay(cmpBg);
 });
 marcas.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;fMarca.appendChild(o);});
@@ -190,7 +219,7 @@ $('total-dgt').textContent=`(${DGT_LIST.length} modelos)`;
 
 function cardHTML(e){
   const o=bestOffer(e),u=safeUrl(o.u);
-  const ph=imgTag(e.img,`${e.marca} ${e.modelo}`);
+  const ph=imgTag(e.img,`${e.marca} ${e.modelo}`,'',true);
   const inCmp=CMP.includes(e.id);
   const buy=u
     ?`<a class="btn-sm buy" target="_blank" rel="noopener" href="${esc(u)}">${o.p!=null?'🛒 Comprar':'🔎 Ver tienda'}</a>`
@@ -249,7 +278,7 @@ grid.addEventListener('click',ev=>{
   const b=ev.target.closest('.detail');if(!b)return;
   const e=ENRICHED.find(x=>x.id===b.dataset.id);if(!e)return;
   const o=bestOffer(e),u=safeUrl(o.u);
-  const mph=imgTag(e.img,`${e.marca} ${e.modelo}`,'modal-photo');
+  const mph=imgTag(e.img,`${e.marca} ${e.modelo}`,'modal-photo',true);
   modal.innerHTML=`<h2 id="modal-title">${esc(e.marca)} · ${esc(e.modelo)}</h2>
 <p><span class="cert">Certificado VMP: ${esc(e.cert)}</span></p>${mph}
 <div class="kvs">

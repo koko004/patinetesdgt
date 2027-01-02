@@ -1,4 +1,4 @@
-# Auditoría de datos (2027-01-01)
+# Auditoría de datos (2027-01-02)
 
 Con la web de la DGT caída no se ha podido refrescar `DGT_LIST` (399 modelos,
 actualización 08/11/2026). Se ha auditado y depurado el comparador `ENRICHED`.
@@ -29,7 +29,8 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
 - **167 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
   enlaces por tienda).
 - **87 fichas** no tienen oferta observada en la última pasada de scraping;
-  mantienen precio orientativo y enlace oficial/búsqueda directa.
+  mantienen precio orientativo y enlace directo a ficha de producto (oficial o tienda).
+- **48 fichas** mantienen precio estimado; el resto usa precio observado o PVP oficial.
 
 ## Datos corregidos/extraídos de fuentes oficiales o verificables
 
@@ -322,6 +323,33 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
 - **Sigue pendiente VANKUS (6 filas)**, que usa denominaciones Teverun para
   versiones antiguas (Blade Mini/Pro y Fighter Mini/+ /27Ah).
 - **Pendiente tras este lote:** 139 filas DGT.
+
+
+## Actualización 2027-01-02: enlaces de compra directos y visor de fotos
+
+- **Enlaces de compra corregidos en 88 fichas**:
+  - 64 fichas que apuntaban a búsquedas genéricas de Amazon (`amazon.es/s?k=...`)
+    pasan a enlazar a la ficha concreta del producto en tienda oficial o
+    distribuidor español verificado (Ausom, Ecoxtrem, iScooter, Joyor, NAVEE,
+    Ninebot, NIU, SmartGyro, Kaabo, Urban Glide, VMAX, Youin, Pure Electric).
+  - 22 fichas más que usaban páginas de búsqueda (`dualtron.es/?s=...` y una
+    búsqueda de Imoveblue) pasan a producto directo (Dualtron, Minimotors,
+    Teverun, Kaabo).
+  - 2 enlaces muertos corregidos: SmartGyro Raptor EVO LR (Patinete Store 404
+    → Imoveblue 890 €, manteniendo SmartGyro oficial 899,01 €) y Xiaomi
+    Electric Scooter 4 Ultra (MediaMarkt 410 → Xiaomi oficial 549,99 €).
+  - En Ninebot E2/E2 Pro/MAX G2/E2 Plus/E2 E II y NIU KQi Air se enlaza a la
+    ficha certificada de Imoveblue (y NIU KQi1 Pro a la tienda oficial NIU),
+    actualizando el precio observado cuando procede.
+  - Auditoría HTTP sobre las 290 URLs únicas de `ENRICHED`: sin 404/410; las
+    respuestas 429/403 restantes son límites antibots y se comprobaron en
+    navegador cuando correspondía.
+- **Visor de fotos (lightbox)**: al pulsar o activar con teclado (Enter/Espacio)
+  la foto de una tarjeta o de la ficha detalle se abre ampliada sobre la página.
+  Se cierra con el botón ×, clic en el fondo o Escape; si se abre desde la ficha
+  detalle, la ficha permanece abierta al cerrar el visor y el foco vuelve a la
+  imagen de origen. El botón de comparar conserva su comportamiento sin abrir
+  el visor.
 
 ## Pendiente
 

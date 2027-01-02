@@ -6,7 +6,8 @@ datos en `data.js` y utilidades de scraping en `scraper/`.
 
 ## Estructura
 
-- `index.html`, `styles.css`, `app.js`: comparador, listado DGT, normativa y FAQ.
+- `index.html`, `styles.css`, `app.js`: comparador, listado DGT, normativa y FAQ,
+  con visor ampliado de fotos (lightbox) accesible desde tarjetas y fichas.
 - `data.js`: `ENRICHED` (fichas de modelos con specs/precios) y `DGT_LIST` (listado oficial DGT).
 - `img/`: imágenes optimizadas en WebP de las fichas.
 - `scraper/`: extracción de ofertas, fusión en `data.js` y sincronización del listado DGT.
