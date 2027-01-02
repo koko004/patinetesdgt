@@ -17,16 +17,16 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
 
 ## Resultado
 
-- **253 fichas completas** de 30 marcas en el comparador.
+- **254 fichas completas** de 30 marcas en el comparador.
 - **399 modelos** se mantienen en el listado DGT; los 139 modelos sin ficha
   completa siguen apareciendo en la tabla oficial sin etiqueta `ficha`.
-- **196 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
+- **197 imágenes** usadas (todas referenciadas y sin archivos huérfanos).
   - Se retiraron 32 imágenes repetidas, genéricas o sin uso.
   - Se corrigieron fotos cruzadas entre marcas (Ecoxtrem/Hiley/Kamikaze/
     Masscity/iScooter, ICe/NIU, Joyor/Urban Glide, Ninebot, ZWHEEL, etc.).
   - Se sustituyeron imágenes incorrectas (logo de Xiaomi en la 5 Max, banner
     de INMOTION Climber) por fotos del producto.
-- **166 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
+- **167 fichas** tienen ofertas reales de tiendas (mejor precio calculado y
   enlaces por tienda).
 - **87 fichas** no tienen oferta observada en la última pasada de scraping;
   mantienen precio orientativo y enlace oficial/búsqueda directa.
@@ -301,12 +301,24 @@ Solo se muestra una tarjeta si tiene **todos** estos campos:
   oficial Joyor y en Imoveblue. Se documenta la discrepancia de peso (19,5 kg
   en la ficha UE oficial frente a 19 kg en tiendas) y de tiempo de carga
   (5-7 h en PcComponentes frente a 12-14 h en la ficha global antigua).
-- **Odyssr completa 1 de 1 fila DGT** con Rodeo 52V (B1144). El certificado
-  B1144 cubre Rodeo Mono y Rodeo Dual (ambos en Imoveblue); la ficha usa el
-  **Rodeo Mono**: 800 W (1200 W pico), 52 V 18 Ah (936 Wh), 10", 28 kg,
-  120 kg de carga, 60 km, 45 km/h deslimitada, discos mecánicos + freno
-  eléctrico, suspensión de muelles delantera y trasera, IPX5, 9 h de carga,
-  790 € en Imoveblue y 890 € en Volt Urban.
+- **Odyssr completa 1 de 1 fila DGT con dos fichas que comparten el certificado
+  B1144** (se permite expresamente esa homologación compartida en el validador):
+  - **Rodeo Mono** (`RODEO - Versión 52V (Mono)`): 1 motor trasero de 800 W
+    (1200 W pico), 52 V 18 Ah (936 Wh), 10", 28 kg, 60 km, 45 km/h
+    deslimitada, discos mecánicos + freno eléctrico, suspensión de muelles
+    delantera y trasera, IPX5, 9 h de carga, 790 € en Imoveblue y 890 € en
+    Volt Urban.
+  - **Rodeo Dual** (`RODEO - Versión 52V (Dual)`): 2 × 800 W (1600 W
+    nominales; 2400 W pico), 52 V 18 Ah (936 Wh), 10", 30 kg, 60 km, 55 km/h
+    deslimitada, discos hidráulicos delantero y trasero, suspensión de muelles
+    delantera y trasera, IPX5, 9 h de carga, 990 € en Imoveblue y 999 € en
+    Ride & Roll.
+  - Ambas versiones figuran con el mismo B1144 en la DGT y en la ficha de
+    Imoveblue; la DGT las agrupa como una sola fila. Según la ficha enlazada y
+    el resto de fuentes, la batería es 52 V 18 Ah en las dos (algún título de
+    tienda como Sabway indica 20 Ah, pero su propia tabla técnica dice 18 Ah).
+    Se documenta la diferencia de potencia máxima (2400 W en la mayoría de
+    fichas; 2900 W en Imoveblue).
 - **Sigue pendiente VANKUS (6 filas)**, que usa denominaciones Teverun para
   versiones antiguas (Blade Mini/Pro y Fighter Mini/+ /27Ah).
 - **Pendiente tras este lote:** 139 filas DGT.

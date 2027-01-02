@@ -23,6 +23,7 @@ const models = new Set();
 const certs = new Map();
 const imgBrands = new Map();
 const aliasBrands = new Set(['DUALTRON', 'MINIMOTORS']);
+const sharedCerts = new Set(['ODYSSR|B1144']);
 
 for (const e of ENRICHED) {
   check(e.id && !ids.has(e.id), `id duplicado o vacio: ${e.id}`);
@@ -34,8 +35,13 @@ for (const e of ENRICHED) {
   check(typeof e.precio === 'number' && e.precio > 0, `precio invalido en ${e.id}`);
   check(/^https?:\/\//.test(e.buy || ''), `buy no http(s) en ${e.id}`);
   for (const c of String(e.cert || '').split(',').map(s => s.trim()).filter(Boolean)) {
-    check(!certs.has(c), `certificado duplicado entre fichas: ${c} (${certs.get(c)} y ${e.id})`);
-    certs.set(c, e.id);
+    if (certs.has(c)) {
+      const prev = certs.get(c);
+      const allowed = prev.marca === e.marca && sharedCerts.has(`${e.marca}|${c}`);
+      check(allowed, `certificado duplicado entre fichas: ${c} (${prev.id} y ${e.id})`);
+    } else {
+      certs.set(c, { id: e.id, marca: e.marca });
+    }
   }
   if (e.img) {
     check(fs.existsSync(path.join(root, e.img)), `imagen inexistente: ${e.img}`);
